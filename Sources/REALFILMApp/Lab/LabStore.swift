@@ -49,10 +49,11 @@ final class LabStore: ObservableObject {
     @Published var isExporting = false
     @Published var lastExportURL: URL?
 
-    let storageRoot: URL
+    private let storageRoot: URL
     private let rollsURL: URL
     private let negativesDir: URL
     private var previewTask: Task<Void, Never>?
+    private var inFlightThumbnails: Set<String> = []
 
     init() {
         let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first!
@@ -171,36 +172,61 @@ final class LabStore: ObservableObject {
     func archiveRoll(id: String) {
         guard let idx = rolls.firstIndex(where: { $0.id == id }) else { return }
         rolls[idx].status = .archived
+        if id == activeRollID {
+            if let nextLoaded = rolls.first(where: { $0.id != id && $0.status == .loaded }) {
+                activeRollID = nextLoaded.id
+            } else if let stock = activeStock {
+                let nextNum = (rolls.map(\.number).max() ?? 14) + 1
+                let newRoll = RollRecord(
+                    id: String(format: "roll_%03d_%@", nextNum, UUID().uuidString.prefix(4).lowercased()),
+                    number: nextNum,
+                    stockId: stock.id,
+                    processId: stock.processId,
+                    exposureIndex: exposureIndexISO,
+                    frameCapacity: 36,
+                    status: .loaded,
+                    createdAtISO8601: Self.isoNow(),
+                    frames: []
+                )
+                rolls.insert(newRoll, at: 0)
+                activeRollID = newRoll.id
+            }
+        }
         saveRolls()
-        setStatus("Archived \(rolls[idx].title).")
+        setStatus("Archived roll.")
     }
 
-    /// Generates a real contact-sheet thumbnail asynchronously from `.rfneg` without modifying it.
+    /// Generates a downsampled contact-sheet thumbnail asynchronously with in-flight deduplication.
     func ensureThumbnail(for frame: FrameRecord) {
-        if thumbnailCache[frame.id] != nil { return }
+        if thumbnailCache[frame.id] != nil || inFlightThumbnails.contains(frame.id) { return }
         let url = negativesDir.appendingPathComponent(frame.rfnegRelativePath, isDirectory: true)
         guard let stock = catalog.stock(id: frame.stockId),
               let process = catalog.process(id: frame.processId),
               let scanner = catalog.scanner(id: frame.lastScannerId) ?? catalog.scanners.first else { return }
 
+        inFlightThumbnails.insert(frame.id)
         Task.detached(priority: .utility) {
-            guard let neg = try? RFNegNegative.readBundle(from: url, verifyChecksum: false) else { return }
-            let scanned = FilmPipeline.scan(negative: neg, stock: stock, process: process, scanner: scanner, encodeSRGB: true)
-            let img = ImageBridge.makeUIImage(fromSRGBFloat: scanned, width: neg.manifest.width, height: neg.manifest.height)
-            if let img {
-                await MainActor.run {
-                    self.thumbnailCache[frame.id] = img
+            let thumb: UIImage? = {
+                guard let neg = try? RFNegNegative.readBundle(from: url, verifyChecksum: false) else { return nil }
+                let scanned = FilmPipeline.scan(negative: neg, stock: stock, process: process, scanner: scanner, encodeSRGB: true)
+                guard let full = ImageBridge.makeUIImage(fromSRGBFloat: scanned, width: neg.manifest.width, height: neg.manifest.height) else { return nil }
+                return full.preparingThumbnail(of: CGSize(width: 240, height: 160)) ?? full
+            }()
+            await MainActor.run {
+                self.inFlightThumbnails.remove(frame.id)
+                if let thumb {
+                    self.thumbnailCache[frame.id] = thumb
                 }
             }
         }
     }
 
-    /// Renders a live preview of the current scene through ANY catalog stock without mutating rolls or negatives.
+    /// Renders a live preview of the current scene through ANY catalog stock fully off the main actor.
     func renderStockPreview(for stock: FilmStockProfile, exposureIndexISO: Int) async -> UIImage? {
         guard let process = catalog.process(id: stock.processId),
               let scanner = activeScanner ?? catalog.scanners.first else { return nil }
-        let src = ImageBridge.makeSyntheticLinearTestScene(width: 480, height: 320)
         return await Task.detached(priority: .userInitiated) {
+            let src = ImageBridge.makeSyntheticLinearTestScene(width: 480, height: 320)
             let latent = FilmPipeline.expose(linearRGB: src.rgb, width: src.width, height: src.height, stock: stock, exposureIndexISO: exposureIndexISO)
             let meta = CaptureMetadata(
                 lensEquivalentMM: "48mm", shutterSpeedLabel: "1/250", sensorISO: 100,
@@ -218,6 +244,12 @@ final class LabStore: ObservableObject {
         }.value
     }
 
+    nonisolated private static func performSaveToPhotos(url: URL) async throws {
+        try await PHPhotoLibrary.shared().performChanges {
+            _ = PHAssetChangeRequest.creationRequestForAssetFromImage(atFileURL: url)
+        }
+    }
+
     func saveExportToPhotos(url: URL) async {
         let ext = url.pathExtension.lowercased()
         guard ["jpg", "jpeg", "tiff", "tif", "png", "heic"].contains(ext) else {
@@ -230,9 +262,7 @@ final class LabStore: ObservableObject {
             return
         }
         do {
-            try await PHPhotoLibrary.shared().performChanges {
-                PHAssetChangeRequest.creationRequestForAssetFromImage(atFileURL: url)
-            }
+            try await Self.performSaveToPhotos(url: url)
             setStatus("Saved \(url.lastPathComponent) to Photos.")
         } catch {
             setStatus("Photos save failed: \(error.localizedDescription)", isError: true)
@@ -472,8 +502,8 @@ final class LabStore: ObservableObject {
             await MainActor.run {
                 self.negativePreviewImage = negImg
                 self.positiveScanImage = posImg
-                if let fid = self.selectedFrame?.id, let posImg {
-                    self.thumbnailCache[fid] = posImg
+                if let fid = self.selectedFrame?.id, let posImg, !adj.includeRebateBorder {
+                    self.thumbnailCache[fid] = posImg.preparingThumbnail(of: CGSize(width: 240, height: 160)) ?? posImg
                 }
                 self.isProcessing = false
             }

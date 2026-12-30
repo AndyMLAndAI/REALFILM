@@ -1,3 +1,4 @@
+import Foundation
 import SwiftUI
 import RealFilmCore
 
@@ -5,7 +6,12 @@ struct StockDetailView: View {
     @EnvironmentObject private var lab: LabStore
     let stock: FilmStockProfile
     @State private var renderedPreview: UIImage?
-    @State private var selectedEI: Int = 200
+    @State private var selectedEI: Int
+
+    init(stock: FilmStockProfile) {
+        self.stock = stock
+        _selectedEI = State(initialValue: stock.nominalISO)
+    }
 
     private var eiOptions: [Int] {
         let base = Double(stock.nominalISO)
@@ -114,9 +120,6 @@ struct StockDetailView: View {
         .navigationTitle("Profile")
         .navigationBarTitleDisplayMode(.inline)
         .task(id: "\(stock.id)_\(selectedEI)") {
-            if !eiOptions.contains(selectedEI) {
-                selectedEI = stock.nominalISO
-            }
             renderedPreview = await lab.renderStockPreview(for: stock, exposureIndexISO: selectedEI)
         }
         .safeAreaInset(edge: .bottom) {

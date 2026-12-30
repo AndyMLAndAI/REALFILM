@@ -56,7 +56,8 @@ struct DarkroomView: View {
                         .gesture(
                             DragGesture(minimumDistance: 6)
                                 .onChanged { value in
-                                    compareSplit = max(0, min(1, value.location.x / max(1, geo.size.width)))
+                                    guard compareSplit < 0.99, abs(value.translation.width) >= abs(value.translation.height) else { return }
+                                    compareSplit = max(0.01, min(0.98, value.location.x / max(1, geo.size.width)))
                                 }
                         )
                     }

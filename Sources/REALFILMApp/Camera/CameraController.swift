@@ -82,20 +82,22 @@ final class CameraSessionCoordinator: NSObject, @unchecked Sendable {
         }
     }
 
-    func applyControls(iso: Float, shutterDenom: Int, evBias: Float, manualFocus: Bool, lensPosition: Float, onError: @escaping @Sendable (String) -> Void) {
+    func applyControls(useManualExposure: Bool, iso: Float, shutterDenom: Int, evBias: Float, manualFocus: Bool, lensPosition: Float, onError: @escaping @Sendable (String) -> Void) {
         queue.async { [weak self] in
             guard let device = self?.activeDevice else { return }
             do {
                 try device.lockForConfiguration()
-                if device.isExposureModeSupported(.custom) {
+                if useManualExposure && device.isExposureModeSupported(.custom) {
                     let clampedISO = max(device.activeFormat.minISO, min(device.activeFormat.maxISO, iso))
                     let targetDur = CMTime(value: 1, timescale: CMTimeScale(max(1, shutterDenom)))
                     let range = CMTimeRange(start: device.activeFormat.minExposureDuration, end: device.activeFormat.maxExposureDuration)
                     let clampedDur = CMTimeClampToRange(targetDur, range: range)
                     device.setExposureModeCustom(duration: clampedDur, iso: clampedISO, completionHandler: nil)
+                } else if !useManualExposure && device.isExposureModeSupported(.continuousAutoExposure) {
+                    device.exposureMode = .continuousAutoExposure
+                    let clampedBias = max(device.minExposureTargetBias, min(device.maxExposureTargetBias, evBias))
+                    device.setExposureTargetBias(clampedBias, completionHandler: nil)
                 }
-                let clampedBias = max(device.minExposureTargetBias, min(device.maxExposureTargetBias, evBias))
-                device.setExposureTargetBias(clampedBias, completionHandler: nil)
                 if manualFocus && device.isFocusModeSupported(.locked) {
                     device.setFocusModeLocked(lensPosition: max(0, min(1, lensPosition)), completionHandler: nil)
                 } else if !manualFocus && device.isFocusModeSupported(.continuousAutoFocus) {
@@ -108,13 +110,13 @@ final class CameraSessionCoordinator: NSObject, @unchecked Sendable {
         }
     }
 
-    func focusAndExpose(normalizedPoint: CGPoint, onError: @escaping @Sendable (String) -> Void) {
+    func focusAndExpose(normalizedPoint: CGPoint, keepManualFocus: Bool, onError: @escaping @Sendable (String) -> Void) {
         queue.async { [weak self] in
             guard let device = self?.activeDevice else { return }
             do {
                 try device.lockForConfiguration()
                 let clamped = CGPoint(x: max(0, min(1, normalizedPoint.x)), y: max(0, min(1, normalizedPoint.y)))
-                if device.isFocusPointOfInterestSupported && device.isFocusModeSupported(.autoFocus) {
+                if !keepManualFocus && device.isFocusPointOfInterestSupported && device.isFocusModeSupported(.autoFocus) {
                     device.focusPointOfInterest = clamped
                     device.focusMode = .autoFocus
                 }
@@ -208,6 +210,7 @@ final class CameraController: ObservableObject {
     @Published var shutterDenom: Int = 250
     @Published var sensorISO: Int = 100
     @Published var isManualFocus = false
+    @Published var useManualExposure = false
     @Published var manualLensPosition: Float = 0.72
     @Published var evCompensation: Float = 0.0
     @Published var timerSeconds: Int = 0
@@ -215,6 +218,7 @@ final class CameraController: ObservableObject {
     @Published var showGrid = false
 
     let coordinator = CameraSessionCoordinator()
+    weak var previewLayer: AVCaptureVideoPreviewLayer?
 
     var activeFormatLabel: String {
         if capabilities.isSimulator { return "SIM-LIN" }
@@ -283,6 +287,7 @@ final class CameraController: ObservableObject {
         #if !targetEnvironment(simulator)
         guard capabilities.supportsCustomExposure || capabilities.supportsManualFocus else { return }
         coordinator.applyControls(
+            useManualExposure: useManualExposure,
             iso: Float(sensorISO),
             shutterDenom: shutterDenom,
             evBias: evCompensation,
@@ -294,9 +299,10 @@ final class CameraController: ObservableObject {
         #endif
     }
 
-    func tapToFocus(normalizedPoint: CGPoint) {
+    func tapToFocus(layerPoint: CGPoint) {
         #if !targetEnvironment(simulator)
-        coordinator.focusAndExpose(normalizedPoint: normalizedPoint) { msg in
+        let devicePt = previewLayer?.captureDevicePointConverted(fromLayerPoint: layerPoint) ?? CGPoint(x: 0.5, y: 0.5)
+        coordinator.focusAndExpose(normalizedPoint: devicePt, keepManualFocus: isManualFocus) { msg in
             Task { @MainActor in self.lastError = msg }
         }
         #endif
@@ -338,16 +344,19 @@ final class CameraController: ObservableObject {
 
 struct CameraPreviewRepresentable: UIViewRepresentable {
     let session: AVCaptureSession
+    var onLayerReady: ((AVCaptureVideoPreviewLayer) -> Void)? = nil
 
     func makeUIView(context: Context) -> PreviewUIView {
         let v = PreviewUIView()
         v.videoPreviewLayer.session = session
         v.videoPreviewLayer.videoGravity = .resizeAspectFill
+        onLayerReady?(v.videoPreviewLayer)
         return v
     }
 
     func updateUIView(_ uiView: PreviewUIView, context: Context) {
         uiView.videoPreviewLayer.session = session
+        onLayerReady?(uiView.videoPreviewLayer)
     }
 
     final class PreviewUIView: UIView {

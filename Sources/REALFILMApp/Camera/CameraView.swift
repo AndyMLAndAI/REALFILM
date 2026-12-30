@@ -55,6 +55,10 @@ struct CameraView: View {
         .onChange(of: lab.negativePreviewImage) { _, newImg in
             lastThumb = newImg
         }
+        .onDisappear {
+            timerTask?.cancel()
+            countdownRemaining = 0
+        }
         .sheet(isPresented: $showNegativeSheet) {
             NavigationStack {
                 NegativeViewerView()
@@ -120,7 +124,9 @@ struct CameraView: View {
                 Color.black
 
                 if camera.permission == .authorized {
-                    CameraPreviewRepresentable(session: camera.coordinator.session)
+                    CameraPreviewRepresentable(session: camera.coordinator.session) { layer in
+                        camera.previewLayer = layer
+                    }
                 } else if camera.permission == .denied {
                     VStack(spacing: 12) {
                         Image(systemName: "camera.metering.unknown")
@@ -183,9 +189,7 @@ struct CameraView: View {
                                 .onEnded { value in
                                     let pt = value.location
                                     focusReticlePoint = pt
-                                    let nx = max(0, min(1, pt.x / max(1, geo.size.width)))
-                                    let ny = max(0, min(1, pt.y / max(1, geo.size.height)))
-                                    camera.tapToFocus(normalizedPoint: CGPoint(x: nx, y: ny))
+                                    camera.tapToFocus(layerPoint: pt)
                                     DispatchQueue.main.asyncAfter(deadline: .now() + 0.9) {
                                         if focusReticlePoint == pt { focusReticlePoint = nil }
                                     }
@@ -243,13 +247,15 @@ struct CameraView: View {
             }
 
             HStack(spacing: 6) {
-                physDialButton(title: "SHUTTER", value: "1/\(camera.shutterDenom)") {
+                physDialButton(title: "SHUTTER", value: "1/\(camera.shutterDenom)", isActive: camera.useManualExposure) {
+                    camera.useManualExposure = true
                     if let idx = shutterOptions.firstIndex(of: camera.shutterDenom) {
                         camera.shutterDenom = shutterOptions[(idx + 1) % shutterOptions.count]
                     } else { camera.shutterDenom = 250 }
                     camera.applyPhysicalControls()
                 }
-                physDialButton(title: "SENSOR ISO", value: "\(camera.sensorISO)") {
+                physDialButton(title: "SENSOR ISO", value: "\(camera.sensorISO)", isActive: camera.useManualExposure) {
+                    camera.useManualExposure = true
                     if let idx = isoOptions.firstIndex(of: camera.sensorISO) {
                         camera.sensorISO = isoOptions[(idx + 1) % isoOptions.count]
                     } else { camera.sensorISO = 100 }
@@ -303,6 +309,7 @@ struct CameraView: View {
                 }
                 Spacer()
                 Button {
+                    camera.useManualExposure = false
                     if let idx = evOptions.firstIndex(of: camera.evCompensation) {
                         camera.evCompensation = evOptions[(idx + 1) % evOptions.count]
                     } else { camera.evCompensation = 0.0 }
@@ -403,7 +410,12 @@ struct CameraView: View {
     }
 
     private func triggerCapture() {
-        if camera.timerSeconds > 0 && countdownRemaining == 0 {
+        if countdownRemaining > 0 {
+            timerTask?.cancel()
+            countdownRemaining = 0
+            return
+        }
+        if camera.timerSeconds > 0 {
             countdownRemaining = camera.timerSeconds
             timerTask?.cancel()
             timerTask = Task { @MainActor in
