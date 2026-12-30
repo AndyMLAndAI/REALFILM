@@ -1,0 +1,203 @@
+{
+  "id": "kodak_ultramax_400",
+  "name": "Kodak Ultramax 400",
+  "manufacturer": "Kodak",
+  "category": "color_negative",
+  "processId": "c41",
+  "nominalISO": 400,
+  "availability": "active",
+  "lastCheckedDate": "2026-12-30",
+  "catalogOrder": 5,
+  "isCoreTarget": false,
+  "isExtra": false,
+  "provenance": "estimated_from_published_graphs",
+  "provenanceNote": "Curve points, colour matrix, grain, and halation parameters are estimated approximations pending chart measurement.",
+  "latitudeStops": {
+    "under": -2.0,
+    "over": 3.0
+  },
+  "colorMatrix": [
+    [
+      1.05,
+      -0.03,
+      -0.02
+    ],
+    [
+      -0.02,
+      1.02,
+      0.0
+    ],
+    [
+      -0.03,
+      0.0,
+      1.03
+    ]
+  ],
+  "characteristicCurve": {
+    "r": [
+      [
+        -2.5,
+        0.2653
+      ],
+      [
+        -2.0,
+        0.3478
+      ],
+      [
+        -1.5,
+        0.4751
+      ],
+      [
+        -1.0,
+        0.658
+      ],
+      [
+        -0.5,
+        0.8956
+      ],
+      [
+        0.0,
+        1.1671
+      ],
+      [
+        0.5,
+        1.4355
+      ],
+      [
+        1.0,
+        1.6652
+      ],
+      [
+        1.5,
+        1.8388
+      ],
+      [
+        2.0,
+        1.958
+      ],
+      [
+        2.5,
+        2.0347
+      ]
+    ],
+    "g": [
+      [
+        -2.5,
+        0.2529
+      ],
+      [
+        -2.0,
+        0.33
+      ],
+      [
+        -1.5,
+        0.4512
+      ],
+      [
+        -1.0,
+        0.6288
+      ],
+      [
+        -0.5,
+        0.8646
+      ],
+      [
+        0.0,
+        1.1394
+      ],
+      [
+        0.5,
+        1.415
+      ],
+      [
+        1.0,
+        1.6528
+      ],
+      [
+        1.5,
+        1.8329
+      ],
+      [
+        2.0,
+        1.9561
+      ],
+      [
+        2.5,
+        2.0347
+      ]
+    ],
+    "b": [
+      [
+        -2.5,
+        0.2572
+      ],
+      [
+        -2.0,
+        0.334
+      ],
+      [
+        -1.5,
+        0.4528
+      ],
+      [
+        -1.0,
+        0.625
+      ],
+      [
+        -0.5,
+        0.8522
+      ],
+      [
+        0.0,
+        1.1176
+      ],
+      [
+        0.5,
+        1.3869
+      ],
+      [
+        1.0,
+        1.6237
+      ],
+      [
+        1.5,
+        1.8072
+      ],
+      [
+        2.0,
+        1.936
+      ],
+      [
+        2.5,
+        2.0202
+      ]
+    ]
+  },
+  "orangeMaskRGB": [
+    0.16,
+    0.46,
+    0.9
+  ],
+  "grain": {
+    "baseStrength": 0.056,
+    "clumpScale": 1.45,
+    "shadowBias": 0.35,
+    "highlightRolloff": 0.65,
+    "colorCorrelation": 0.52,
+    "modelVersion": 1
+  },
+  "halation": {
+    "enabled": true,
+    "strength": 0.055,
+    "threshold": 0.92,
+    "radius": 2.2,
+    "tintRGB": [
+      1.0,
+      0.34,
+      0.14
+    ]
+  },
+  "swatchHex": "#C97E2C",
+  "swatchInkHex": "#1B1815",
+  "notes": "Punchy consumer ISO 400 negative with livelier blue-shadow bias and visible grain."
+}

@@ -1,0 +1,11 @@
+{
+  "id": "classic_chrome",
+  "name": "Classic Chrome",
+  "isFilmStock": false,
+  "provenance": "artistically_tuned",
+  "label": "Digital camera recipe \u2014 not a film stock",
+  "contrast": 1.1,
+  "saturation": 0.8,
+  "warmth": -0.02,
+  "notes": "Muted documentary digital recipe; not a film stock."
+}

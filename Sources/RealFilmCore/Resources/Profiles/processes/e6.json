@@ -1,0 +1,15 @@
+{
+  "id": "e6",
+  "name": "E-6",
+  "kind": "color_reversal",
+  "standardTempC": 38.0,
+  "standardDurationSec": 360,
+  "pushPullContrastPerStop": 0.18,
+  "pushPullDensityPerStop": 0.26,
+  "pushPullGrainMultiplierPerStop": 0.2,
+  "hasOrangeMask": false,
+  "isReversal": true,
+  "isMonochrome": false,
+  "provenance": "estimated_from_published_graphs",
+  "provenanceNote": "Nominal first-developer temperature/time (38.0 C / 6 min 00 s) from published E-6 specs; reversal density deltas are estimated."
+}

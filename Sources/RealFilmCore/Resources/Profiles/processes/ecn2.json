@@ -1,0 +1,15 @@
+{
+  "id": "ecn2",
+  "name": "ECN-2",
+  "kind": "color_negative",
+  "standardTempC": 41.1,
+  "standardDurationSec": 180,
+  "pushPullContrastPerStop": 0.11,
+  "pushPullDensityPerStop": 0.19,
+  "pushPullGrainMultiplierPerStop": 0.15,
+  "hasOrangeMask": true,
+  "isReversal": false,
+  "isMonochrome": false,
+  "provenance": "estimated_from_published_graphs",
+  "provenanceNote": "Nominal bath temperature/time (41.1 C / 3 min 00 s) from published ECN-2 specs; push/pull deltas are estimated approximations."
+}

@@ -1,0 +1,20 @@
+{
+  "id": "flextight_inspired",
+  "name": "Flextight inspired",
+  "description": "Wide shadow retention \u00b7 hardware-inspired, not calibrated",
+  "hardwareInspiredNotCalibrated": true,
+  "provenance": "artistically_tuned",
+  "contrast": 0.96,
+  "blackPoint": 0.008,
+  "whitePoint": 0.995,
+  "warmth": 0.0,
+  "tint": 0.0,
+  "saturation": 0.97,
+  "shadowLift": 0.035,
+  "highlightRolloff": 0.14,
+  "channelGainRGB": [
+    1.0,
+    1.0,
+    1.0
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "id": "fujifilm_velvia_50",
+  "name": "Fujifilm Velvia 50",
+  "manufacturer": "Fujifilm",
+  "category": "color_reversal",
+  "processId": "e6",
+  "nominalISO": 50,
+  "availability": "active",
+  "lastCheckedDate": "2026-12-30",
+  "catalogOrder": 8,
+  "isCoreTarget": true,
+  "isExtra": false,
+  "provenance": "estimated_from_published_graphs",
+  "provenanceNote": "Curve points, colour matrix, grain, and halation parameters are estimated approximations pending chart measurement.",
+  "latitudeStops": {
+    "under": -0.7,
+    "over": 0.7
+  },
+  "colorMatrix": [
+    [
+      1.1,
+      -0.06,
+      -0.04
+    ],
+    [
+      -0.05,
+      1.09,
+      -0.04
+    ],
+    [
+      -0.03,
+      -0.04,
+      1.07
+    ]
+  ],
+  "characteristicCurve": {
+    "r": [
+      [
+        -2.5,
+        3.0322
+      ],
+      [
+        -2.0,
+        2.9594
+      ],
+      [
+        -1.5,
+        2.8161
+      ],
+      [
+        -1.0,
+        2.5545
+      ],
+      [
+        -0.5,
+        2.1369
+      ],
+      [
+        0.0,
+        1.595
+      ],
+      [
+        0.5,
+        1.0531
+      ],
+      [
+        1.0,
+        0.6355
+      ],
+      [
+        1.5,
+        0.3739
+      ],
+      [
+        2.0,
+        0.2306
+      ],
+      [
+        2.5,
+        0.1578
+      ]
+    ],
+    "g": [
+      [
+        -2.5,
+        3.037
+      ],
+      [
+        -2.0,
+        2.9673
+      ],
+      [
+        -1.5,
+        2.8275
+      ],
+      [
+        -1.0,
+        2.5678
+      ],
+      [
+        -0.5,
+        2.1468
+      ],
+      [
+        0.0,
+        1.595
+      ],
+      [
+        0.5,
+        1.0432
+      ],
+      [
+        1.0,
+        0.6222
+      ],
+      [
+        1.5,
+        0.3625
+      ],
+      [
+        2.0,
+        0.2227
+      ],
+      [
+        2.5,
+        0.153
+      ]
+    ],
+    "b": [
+      [
+        -2.5,
+        3.0296
+      ],
+      [
+        -2.0,
+        2.9553
+      ],
+      [
+        -1.5,
+        2.8102
+      ],
+      [
+        -1.0,
+        2.5477
+      ],
+      [
+        -0.5,
+        2.132
+      ],
+      [
+        0.0,
+        1.595
+      ],
+      [
+        0.5,
+        1.058
+      ],
+      [
+        1.0,
+        0.6423
+      ],
+      [
+        1.5,
+        0.3798
+      ],
+      [
+        2.0,
+        0.2347
+      ],
+      [
+        2.5,
+        0.1604
+      ]
+    ]
+  },
+  "orangeMaskRGB": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "grain": {
+    "baseStrength": 0.018,
+    "clumpScale": 1.0,
+    "shadowBias": 0.35,
+    "highlightRolloff": 0.5,
+    "colorCorrelation": 0.62,
+    "modelVersion": 1
+  },
+  "halation": {
+    "enabled": true,
+    "strength": 0.02,
+    "threshold": 0.92,
+    "radius": 2.2,
+    "tintRGB": [
+      1.0,
+      0.34,
+      0.14
+    ]
+  },
+  "swatchHex": "#2E5A4C",
+  "swatchInkHex": "#FDFBF7",
+  "notes": "Second core target validating E-6 positive reversal architecture. Very high saturation and contrast."
+}

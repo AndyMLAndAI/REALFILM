@@ -1,0 +1,203 @@
+{
+  "id": "ilford_hp5_plus",
+  "name": "Ilford HP5 Plus",
+  "manufacturer": "Ilford",
+  "category": "bw_negative",
+  "processId": "bw",
+  "nominalISO": 400,
+  "availability": "active",
+  "lastCheckedDate": "2026-12-30",
+  "catalogOrder": 14,
+  "isCoreTarget": false,
+  "isExtra": false,
+  "provenance": "estimated_from_published_graphs",
+  "provenanceNote": "Curve points, colour matrix, grain, and halation parameters are estimated approximations pending chart measurement.",
+  "latitudeStops": {
+    "under": -2.0,
+    "over": 3.5
+  },
+  "colorMatrix": [
+    [
+      0.29,
+      0.58,
+      0.13
+    ],
+    [
+      0.29,
+      0.58,
+      0.13
+    ],
+    [
+      0.29,
+      0.58,
+      0.13
+    ]
+  ],
+  "characteristicCurve": {
+    "r": [
+      [
+        -2.5,
+        0.2943
+      ],
+      [
+        -2.0,
+        0.3787
+      ],
+      [
+        -1.5,
+        0.5028
+      ],
+      [
+        -1.0,
+        0.674
+      ],
+      [
+        -0.5,
+        0.8903
+      ],
+      [
+        0.0,
+        1.135
+      ],
+      [
+        0.5,
+        1.3797
+      ],
+      [
+        1.0,
+        1.596
+      ],
+      [
+        1.5,
+        1.7672
+      ],
+      [
+        2.0,
+        1.8913
+      ],
+      [
+        2.5,
+        1.9757
+      ]
+    ],
+    "g": [
+      [
+        -2.5,
+        0.2877
+      ],
+      [
+        -2.0,
+        0.3706
+      ],
+      [
+        -1.5,
+        0.4941
+      ],
+      [
+        -1.0,
+        0.6663
+      ],
+      [
+        -0.5,
+        0.8856
+      ],
+      [
+        0.0,
+        1.135
+      ],
+      [
+        0.5,
+        1.3844
+      ],
+      [
+        1.0,
+        1.6037
+      ],
+      [
+        1.5,
+        1.7759
+      ],
+      [
+        2.0,
+        1.8994
+      ],
+      [
+        2.5,
+        1.9823
+      ]
+    ],
+    "b": [
+      [
+        -2.5,
+        0.2978
+      ],
+      [
+        -2.0,
+        0.3828
+      ],
+      [
+        -1.5,
+        0.5072
+      ],
+      [
+        -1.0,
+        0.6779
+      ],
+      [
+        -0.5,
+        0.8926
+      ],
+      [
+        0.0,
+        1.135
+      ],
+      [
+        0.5,
+        1.3774
+      ],
+      [
+        1.0,
+        1.5921
+      ],
+      [
+        1.5,
+        1.7628
+      ],
+      [
+        2.0,
+        1.8872
+      ],
+      [
+        2.5,
+        1.9722
+      ]
+    ]
+  },
+  "orangeMaskRGB": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "grain": {
+    "baseStrength": 0.058,
+    "clumpScale": 1.45,
+    "shadowBias": 0.3,
+    "highlightRolloff": 0.65,
+    "colorCorrelation": 1.0,
+    "modelVersion": 1
+  },
+  "halation": {
+    "enabled": true,
+    "strength": 0.035,
+    "threshold": 0.92,
+    "radius": 2.2,
+    "tintRGB": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "swatchHex": "#4A4844",
+  "swatchInkHex": "#F1ECE3",
+  "notes": "Versatile wide-latitude ISO 400 monochrome negative suited for pushing."
+}

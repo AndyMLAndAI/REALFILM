@@ -1,0 +1,203 @@
+{
+  "id": "fujifilm_provia_100f",
+  "name": "Fujifilm Provia 100F",
+  "manufacturer": "Fujifilm",
+  "category": "color_reversal",
+  "processId": "e6",
+  "nominalISO": 100,
+  "availability": "active",
+  "lastCheckedDate": "2026-12-30",
+  "catalogOrder": 9,
+  "isCoreTarget": false,
+  "isExtra": false,
+  "provenance": "estimated_from_published_graphs",
+  "provenanceNote": "Curve points, colour matrix, grain, and halation parameters are estimated approximations pending chart measurement.",
+  "latitudeStops": {
+    "under": -1.0,
+    "over": 1.0
+  },
+  "colorMatrix": [
+    [
+      1.03,
+      -0.02,
+      -0.01
+    ],
+    [
+      -0.01,
+      1.03,
+      -0.02
+    ],
+    [
+      -0.01,
+      -0.02,
+      1.03
+    ]
+  ],
+  "characteristicCurve": {
+    "r": [
+      [
+        -2.5,
+        2.7486
+      ],
+      [
+        -2.0,
+        2.6616
+      ],
+      [
+        -1.5,
+        2.5097
+      ],
+      [
+        -1.0,
+        2.2634
+      ],
+      [
+        -0.5,
+        1.9083
+      ],
+      [
+        0.0,
+        1.475
+      ],
+      [
+        0.5,
+        1.0417
+      ],
+      [
+        1.0,
+        0.6866
+      ],
+      [
+        1.5,
+        0.4403
+      ],
+      [
+        2.0,
+        0.2884
+      ],
+      [
+        2.5,
+        0.2014
+      ]
+    ],
+    "g": [
+      [
+        -2.5,
+        2.7548
+      ],
+      [
+        -2.0,
+        2.6706
+      ],
+      [
+        -1.5,
+        2.5212
+      ],
+      [
+        -1.0,
+        2.2753
+      ],
+      [
+        -0.5,
+        1.9164
+      ],
+      [
+        0.0,
+        1.475
+      ],
+      [
+        0.5,
+        1.0336
+      ],
+      [
+        1.0,
+        0.6747
+      ],
+      [
+        1.5,
+        0.4288
+      ],
+      [
+        2.0,
+        0.2794
+      ],
+      [
+        2.5,
+        0.1952
+      ]
+    ],
+    "b": [
+      [
+        -2.5,
+        2.7453
+      ],
+      [
+        -2.0,
+        2.657
+      ],
+      [
+        -1.5,
+        2.5038
+      ],
+      [
+        -1.0,
+        2.2573
+      ],
+      [
+        -0.5,
+        1.9043
+      ],
+      [
+        0.0,
+        1.475
+      ],
+      [
+        0.5,
+        1.0457
+      ],
+      [
+        1.0,
+        0.6927
+      ],
+      [
+        1.5,
+        0.4462
+      ],
+      [
+        2.0,
+        0.293
+      ],
+      [
+        2.5,
+        0.2047
+      ]
+    ]
+  },
+  "orangeMaskRGB": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "grain": {
+    "baseStrength": 0.019,
+    "clumpScale": 1.0,
+    "shadowBias": 0.35,
+    "highlightRolloff": 0.5,
+    "colorCorrelation": 0.62,
+    "modelVersion": 1
+  },
+  "halation": {
+    "enabled": true,
+    "strength": 0.02,
+    "threshold": 0.92,
+    "radius": 2.2,
+    "tintRGB": [
+      1.0,
+      0.34,
+      0.14
+    ]
+  },
+  "swatchHex": "#4D7888",
+  "swatchInkHex": "#FDFBF7",
+  "notes": "Balanced fine-grain daylight transparency with faithful neutrals."
+}

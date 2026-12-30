@@ -1,0 +1,94 @@
+name: ios-build
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: ["**"]
+  workflow_dispatch:
+
+jobs:
+  film-science-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy pillow pytest
+      - name: Run Python film-science tests
+        run: pytest tests/python -v
+      - uses: swift-actions/setup-swift@v3
+        with:
+          swift-version: "6.0"
+      - name: Run Swift RealFilmCore unit tests on Linux
+        run: swift test --verbose
+
+  ios-build-and-ipa:
+    runs-on: macos-26
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select Xcode 26
+        run: |
+          ls -d /Applications/Xcode*.app || true
+          XCODE_APP=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -n 1 || true)
+          if [ -z "$XCODE_APP" ]; then
+            echo "::error::No Xcode 26 installation found on macos-26 runner."
+            exit 1
+          fi
+          echo "Selecting $XCODE_APP"
+          sudo xcode-select -s "$XCODE_APP"
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+      - name: Run Swift RealFilmCore unit tests on macOS
+        run: swift test
+      - name: Ensure XcodeGen
+        run: |
+          if ! command -v xcodegen >/dev/null 2>&1; then
+            brew install xcodegen
+          fi
+          xcodegen --version
+      - name: Generate REALFILM.xcodeproj
+        run: xcodegen generate
+      - name: Build for iOS Simulator (no signing)
+        run: |
+          xcodebuild build \
+            -project REALFILM.xcodeproj \
+            -scheme REALFILM \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            COMPILER_INDEX_STORE_ENABLE=NO
+      - name: Build Release device app & package unsigned IPA
+        run: |
+          rm -rf build/device build/ipa
+          mkdir -p build/device build/ipa/Payload
+          xcodebuild build \
+            -project REALFILM.xcodeproj \
+            -scheme REALFILM \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build/device \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            COMPILER_INDEX_STORE_ENABLE=NO
+          APP_PATH=$(find build/device/Build/Products/Release-iphoneos -maxdepth 1 -name "REALFILM.app" -print -quit)
+          test -n "$APP_PATH"
+          cp -R "$APP_PATH" build/ipa/Payload/REALFILM.app
+          cd build/ipa
+          zip -r -9 ../REALFILM-unsigned.ipa Payload
+          ls -lh ../REALFILM-unsigned.ipa
+      - name: Upload unsigned IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: REALFILM-unsigned-ipa
+          path: build/REALFILM-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 30

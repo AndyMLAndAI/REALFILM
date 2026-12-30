@@ -1,0 +1,11 @@
+{
+  "id": "reala_ace",
+  "name": "Reala Ace",
+  "isFilmStock": false,
+  "provenance": "artistically_tuned",
+  "label": "Digital camera recipe \u2014 not a film stock",
+  "contrast": 1.08,
+  "saturation": 1.02,
+  "warmth": 0.0,
+  "notes": "Neutral high-contrast digital recipe; not a film stock."
+}

@@ -1,0 +1,11 @@
+{
+  "id": "classic_neg",
+  "name": "Classic Neg",
+  "isFilmStock": false,
+  "provenance": "artistically_tuned",
+  "label": "Digital camera recipe \u2014 not a film stock",
+  "contrast": 1.16,
+  "saturation": 0.94,
+  "warmth": 0.03,
+  "notes": "Inspired by digital camera simulation naming; not backed by a photographic emulsion datasheet."
+}

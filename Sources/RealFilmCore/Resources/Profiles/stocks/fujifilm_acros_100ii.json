@@ -1,0 +1,203 @@
+{
+  "id": "fujifilm_acros_100ii",
+  "name": "Fujifilm Acros 100 II",
+  "manufacturer": "Fujifilm",
+  "category": "bw_negative",
+  "processId": "bw",
+  "nominalISO": 100,
+  "availability": "active",
+  "lastCheckedDate": "2026-12-30",
+  "catalogOrder": 13,
+  "isCoreTarget": false,
+  "isExtra": false,
+  "provenance": "estimated_from_published_graphs",
+  "provenanceNote": "Curve points, colour matrix, grain, and halation parameters are estimated approximations pending chart measurement.",
+  "latitudeStops": {
+    "under": -2.0,
+    "over": 3.0
+  },
+  "colorMatrix": [
+    [
+      0.24,
+      0.62,
+      0.14
+    ],
+    [
+      0.24,
+      0.62,
+      0.14
+    ],
+    [
+      0.24,
+      0.62,
+      0.14
+    ]
+  ],
+  "characteristicCurve": {
+    "r": [
+      [
+        -2.5,
+        0.2751
+      ],
+      [
+        -2.0,
+        0.3609
+      ],
+      [
+        -1.5,
+        0.4916
+      ],
+      [
+        -1.0,
+        0.6777
+      ],
+      [
+        -0.5,
+        0.9186
+      ],
+      [
+        0.0,
+        1.195
+      ],
+      [
+        0.5,
+        1.4714
+      ],
+      [
+        1.0,
+        1.7123
+      ],
+      [
+        1.5,
+        1.8984
+      ],
+      [
+        2.0,
+        2.0291
+      ],
+      [
+        2.5,
+        2.1149
+      ]
+    ],
+    "g": [
+      [
+        -2.5,
+        0.2684
+      ],
+      [
+        -2.0,
+        0.3526
+      ],
+      [
+        -1.5,
+        0.4823
+      ],
+      [
+        -1.0,
+        0.6691
+      ],
+      [
+        -0.5,
+        0.9133
+      ],
+      [
+        0.0,
+        1.195
+      ],
+      [
+        0.5,
+        1.4767
+      ],
+      [
+        1.0,
+        1.7209
+      ],
+      [
+        1.5,
+        1.9077
+      ],
+      [
+        2.0,
+        2.0374
+      ],
+      [
+        2.5,
+        2.1216
+      ]
+    ],
+    "b": [
+      [
+        -2.5,
+        0.2785
+      ],
+      [
+        -2.0,
+        0.3652
+      ],
+      [
+        -1.5,
+        0.4964
+      ],
+      [
+        -1.0,
+        0.682
+      ],
+      [
+        -0.5,
+        0.9212
+      ],
+      [
+        0.0,
+        1.195
+      ],
+      [
+        0.5,
+        1.4688
+      ],
+      [
+        1.0,
+        1.708
+      ],
+      [
+        1.5,
+        1.8936
+      ],
+      [
+        2.0,
+        2.0248
+      ],
+      [
+        2.5,
+        2.1115
+      ]
+    ]
+  },
+  "orangeMaskRGB": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "grain": {
+    "baseStrength": 0.02,
+    "clumpScale": 1.02,
+    "shadowBias": 0.3,
+    "highlightRolloff": 0.65,
+    "colorCorrelation": 1.0,
+    "modelVersion": 1
+  },
+  "halation": {
+    "enabled": true,
+    "strength": 0.025,
+    "threshold": 0.92,
+    "radius": 2.2,
+    "tintRGB": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "swatchHex": "#1F2022",
+  "swatchInkHex": "#F1ECE3",
+  "notes": "Orthopanchromatic ultra-fine grain monochrome film."
+}

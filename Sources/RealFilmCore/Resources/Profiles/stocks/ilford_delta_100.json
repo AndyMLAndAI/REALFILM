@@ -1,0 +1,203 @@
+{
+  "id": "ilford_delta_100",
+  "name": "Ilford Delta 100",
+  "manufacturer": "Ilford",
+  "category": "bw_negative",
+  "processId": "bw",
+  "nominalISO": 100,
+  "availability": "active",
+  "lastCheckedDate": "2026-12-30",
+  "catalogOrder": 16,
+  "isCoreTarget": false,
+  "isExtra": false,
+  "provenance": "estimated_from_published_graphs",
+  "provenanceNote": "Curve points, colour matrix, grain, and halation parameters are estimated approximations pending chart measurement.",
+  "latitudeStops": {
+    "under": -2.0,
+    "over": 3.0
+  },
+  "colorMatrix": [
+    [
+      0.3,
+      0.57,
+      0.13
+    ],
+    [
+      0.3,
+      0.57,
+      0.13
+    ],
+    [
+      0.3,
+      0.57,
+      0.13
+    ]
+  ],
+  "characteristicCurve": {
+    "r": [
+      [
+        -2.5,
+        0.2562
+      ],
+      [
+        -2.0,
+        0.3397
+      ],
+      [
+        -1.5,
+        0.4691
+      ],
+      [
+        -1.0,
+        0.6562
+      ],
+      [
+        -0.5,
+        0.9015
+      ],
+      [
+        0.0,
+        1.185
+      ],
+      [
+        0.5,
+        1.4685
+      ],
+      [
+        1.0,
+        1.7138
+      ],
+      [
+        1.5,
+        1.9009
+      ],
+      [
+        2.0,
+        2.0303
+      ],
+      [
+        2.5,
+        2.1138
+      ]
+    ],
+    "g": [
+      [
+        -2.5,
+        0.2498
+      ],
+      [
+        -2.0,
+        0.3315
+      ],
+      [
+        -1.5,
+        0.4598
+      ],
+      [
+        -1.0,
+        0.6475
+      ],
+      [
+        -0.5,
+        0.8961
+      ],
+      [
+        0.0,
+        1.185
+      ],
+      [
+        0.5,
+        1.4739
+      ],
+      [
+        1.0,
+        1.7225
+      ],
+      [
+        1.5,
+        1.9102
+      ],
+      [
+        2.0,
+        2.0385
+      ],
+      [
+        2.5,
+        2.1202
+      ]
+    ],
+    "b": [
+      [
+        -2.5,
+        0.2595
+      ],
+      [
+        -2.0,
+        0.3439
+      ],
+      [
+        -1.5,
+        0.4738
+      ],
+      [
+        -1.0,
+        0.6605
+      ],
+      [
+        -0.5,
+        0.9042
+      ],
+      [
+        0.0,
+        1.185
+      ],
+      [
+        0.5,
+        1.4658
+      ],
+      [
+        1.0,
+        1.7095
+      ],
+      [
+        1.5,
+        1.8962
+      ],
+      [
+        2.0,
+        2.0261
+      ],
+      [
+        2.5,
+        2.1105
+      ]
+    ]
+  },
+  "orangeMaskRGB": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "grain": {
+    "baseStrength": 0.022,
+    "clumpScale": 1.04,
+    "shadowBias": 0.3,
+    "highlightRolloff": 0.65,
+    "colorCorrelation": 1.0,
+    "modelVersion": 1
+  },
+  "halation": {
+    "enabled": true,
+    "strength": 0.025,
+    "threshold": 0.92,
+    "radius": 2.2,
+    "tintRGB": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "swatchHex": "#3D3E42",
+  "swatchInkHex": "#F1ECE3",
+  "notes": "Core-shell tabular-grain emulsion for crisp tonal separation."
+}

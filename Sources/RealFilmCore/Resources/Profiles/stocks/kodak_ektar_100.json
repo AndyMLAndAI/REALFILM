@@ -1,0 +1,203 @@
+{
+  "id": "kodak_ektar_100",
+  "name": "Kodak Ektar 100",
+  "manufacturer": "Kodak",
+  "category": "color_negative",
+  "processId": "c41",
+  "nominalISO": 100,
+  "availability": "active",
+  "lastCheckedDate": "2026-12-30",
+  "catalogOrder": 4,
+  "isCoreTarget": false,
+  "isExtra": false,
+  "provenance": "estimated_from_published_graphs",
+  "provenanceNote": "Curve points, colour matrix, grain, and halation parameters are estimated approximations pending chart measurement.",
+  "latitudeStops": {
+    "under": -1.5,
+    "over": 2.5
+  },
+  "colorMatrix": [
+    [
+      1.08,
+      -0.05,
+      -0.03
+    ],
+    [
+      -0.03,
+      1.05,
+      -0.02
+    ],
+    [
+      -0.04,
+      -0.01,
+      1.05
+    ]
+  ],
+  "characteristicCurve": {
+    "r": [
+      [
+        -2.5,
+        0.2553
+      ],
+      [
+        -2.0,
+        0.3376
+      ],
+      [
+        -1.5,
+        0.4691
+      ],
+      [
+        -1.0,
+        0.6644
+      ],
+      [
+        -0.5,
+        0.9253
+      ],
+      [
+        0.0,
+        1.2286
+      ],
+      [
+        0.5,
+        1.5289
+      ],
+      [
+        1.0,
+        1.7827
+      ],
+      [
+        1.5,
+        1.9698
+      ],
+      [
+        2.0,
+        2.0945
+      ],
+      [
+        2.5,
+        2.172
+      ]
+    ],
+    "g": [
+      [
+        -2.5,
+        0.2456
+      ],
+      [
+        -2.0,
+        0.3235
+      ],
+      [
+        -1.5,
+        0.4502
+      ],
+      [
+        -1.0,
+        0.6418
+      ],
+      [
+        -0.5,
+        0.9024
+      ],
+      [
+        0.0,
+        1.21
+      ],
+      [
+        0.5,
+        1.5176
+      ],
+      [
+        1.0,
+        1.7782
+      ],
+      [
+        1.5,
+        1.9698
+      ],
+      [
+        2.0,
+        2.0965
+      ],
+      [
+        2.5,
+        2.1744
+      ]
+    ],
+    "b": [
+      [
+        -2.5,
+        0.2522
+      ],
+      [
+        -2.0,
+        0.3315
+      ],
+      [
+        -1.5,
+        0.458
+      ],
+      [
+        -1.0,
+        0.6463
+      ],
+      [
+        -0.5,
+        0.8997
+      ],
+      [
+        0.0,
+        1.1977
+      ],
+      [
+        0.5,
+        1.4977
+      ],
+      [
+        1.0,
+        1.7557
+      ],
+      [
+        1.5,
+        1.9493
+      ],
+      [
+        2.0,
+        2.0803
+      ],
+      [
+        2.5,
+        2.1628
+      ]
+    ]
+  },
+  "orangeMaskRGB": [
+    0.16,
+    0.47,
+    0.92
+  ],
+  "grain": {
+    "baseStrength": 0.02,
+    "clumpScale": 1.05,
+    "shadowBias": 0.35,
+    "highlightRolloff": 0.65,
+    "colorCorrelation": 0.52,
+    "modelVersion": 1
+  },
+  "halation": {
+    "enabled": true,
+    "strength": 0.03,
+    "threshold": 0.92,
+    "radius": 2.2,
+    "tintRGB": [
+      1.0,
+      0.34,
+      0.14
+    ]
+  },
+  "swatchHex": "#B85537",
+  "swatchInkHex": "#FDFBF7",
+  "notes": "Ultra-fine grain negative with elevated chroma and deeper shadow slope."
+}

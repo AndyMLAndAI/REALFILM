@@ -1,0 +1,203 @@
+{
+  "id": "kodak_portra_160",
+  "name": "Kodak Portra 160",
+  "manufacturer": "Kodak",
+  "category": "color_negative",
+  "processId": "c41",
+  "nominalISO": 160,
+  "availability": "active",
+  "lastCheckedDate": "2026-12-30",
+  "catalogOrder": 2,
+  "isCoreTarget": false,
+  "isExtra": false,
+  "provenance": "estimated_from_published_graphs",
+  "provenanceNote": "Curve points, colour matrix, grain, and halation parameters are estimated approximations pending chart measurement.",
+  "latitudeStops": {
+    "under": -2.0,
+    "over": 3.5
+  },
+  "colorMatrix": [
+    [
+      1.01,
+      0.0,
+      -0.01
+    ],
+    [
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      -0.02,
+      0.02,
+      1.0
+    ]
+  ],
+  "characteristicCurve": {
+    "r": [
+      [
+        -2.5,
+        0.3138
+      ],
+      [
+        -2.0,
+        0.4023
+      ],
+      [
+        -1.5,
+        0.5259
+      ],
+      [
+        -1.0,
+        0.6884
+      ],
+      [
+        -0.5,
+        0.8858
+      ],
+      [
+        0.0,
+        1.1039
+      ],
+      [
+        0.5,
+        1.3211
+      ],
+      [
+        1.0,
+        1.516
+      ],
+      [
+        1.5,
+        1.6754
+      ],
+      [
+        2.0,
+        1.7959
+      ],
+      [
+        2.5,
+        1.882
+      ]
+    ],
+    "g": [
+      [
+        -2.5,
+        0.3038
+      ],
+      [
+        -2.0,
+        0.39
+      ],
+      [
+        -1.5,
+        0.5119
+      ],
+      [
+        -1.0,
+        0.674
+      ],
+      [
+        -0.5,
+        0.8731
+      ],
+      [
+        0.0,
+        1.095
+      ],
+      [
+        0.5,
+        1.3169
+      ],
+      [
+        1.0,
+        1.516
+      ],
+      [
+        1.5,
+        1.6781
+      ],
+      [
+        2.0,
+        1.8
+      ],
+      [
+        2.5,
+        1.8862
+      ]
+    ],
+    "b": [
+      [
+        -2.5,
+        0.3117
+      ],
+      [
+        -2.0,
+        0.3982
+      ],
+      [
+        -1.5,
+        0.5189
+      ],
+      [
+        -1.0,
+        0.6776
+      ],
+      [
+        -0.5,
+        0.8711
+      ],
+      [
+        0.0,
+        1.0862
+      ],
+      [
+        0.5,
+        1.3022
+      ],
+      [
+        1.0,
+        1.498
+      ],
+      [
+        1.5,
+        1.6598
+      ],
+      [
+        2.0,
+        1.7835
+      ],
+      [
+        2.5,
+        1.8725
+      ]
+    ]
+  },
+  "orangeMaskRGB": [
+    0.15,
+    0.42,
+    0.84
+  ],
+  "grain": {
+    "baseStrength": 0.026,
+    "clumpScale": 1.1,
+    "shadowBias": 0.35,
+    "highlightRolloff": 0.65,
+    "colorCorrelation": 0.52,
+    "modelVersion": 1
+  },
+  "halation": {
+    "enabled": true,
+    "strength": 0.03,
+    "threshold": 0.92,
+    "radius": 2.2,
+    "tintRGB": [
+      1.0,
+      0.34,
+      0.14
+    ]
+  },
+  "swatchHex": "#D8C2A8",
+  "swatchInkHex": "#1B1815",
+  "notes": "Fine-grain portrait negative with low contrast slope and wide overexposure latitude."
+}

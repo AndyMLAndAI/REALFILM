@@ -1,0 +1,15 @@
+{
+  "id": "bw",
+  "name": "B&W",
+  "kind": "bw_negative",
+  "standardTempC": 20.0,
+  "standardDurationSec": 480,
+  "pushPullContrastPerStop": 0.16,
+  "pushPullDensityPerStop": 0.2,
+  "pushPullGrainMultiplierPerStop": 0.22,
+  "hasOrangeMask": false,
+  "isReversal": false,
+  "isMonochrome": true,
+  "provenance": "estimated_from_published_graphs",
+  "provenanceNote": "Generic silver-halide developer baseline (20 C / 8 min); varies by real developer dilution."
+}

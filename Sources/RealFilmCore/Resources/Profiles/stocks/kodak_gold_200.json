@@ -1,0 +1,203 @@
+{
+  "id": "kodak_gold_200",
+  "name": "Kodak Gold 200",
+  "manufacturer": "Kodak",
+  "category": "color_negative",
+  "processId": "c41",
+  "nominalISO": 200,
+  "availability": "active",
+  "lastCheckedDate": "2026-12-30",
+  "catalogOrder": 1,
+  "isCoreTarget": true,
+  "isExtra": false,
+  "provenance": "estimated_from_published_graphs",
+  "provenanceNote": "Curve points, colour matrix, grain, and halation parameters are estimated approximations pending chart measurement.",
+  "latitudeStops": {
+    "under": -2.0,
+    "over": 3.0
+  },
+  "colorMatrix": [
+    [
+      1.04,
+      -0.02,
+      -0.02
+    ],
+    [
+      -0.01,
+      1.01,
+      0.0
+    ],
+    [
+      -0.04,
+      0.02,
+      1.02
+    ]
+  ],
+  "characteristicCurve": {
+    "r": [
+      [
+        -2.5,
+        0.2845
+      ],
+      [
+        -2.0,
+        0.3721
+      ],
+      [
+        -1.5,
+        0.5026
+      ],
+      [
+        -1.0,
+        0.6838
+      ],
+      [
+        -0.5,
+        0.9132
+      ],
+      [
+        0.0,
+        1.1712
+      ],
+      [
+        0.5,
+        1.4259
+      ],
+      [
+        1.0,
+        1.6466
+      ],
+      [
+        1.5,
+        1.8174
+      ],
+      [
+        2.0,
+        1.9384
+      ],
+      [
+        2.5,
+        2.0189
+      ]
+    ],
+    "g": [
+      [
+        -2.5,
+        0.2711
+      ],
+      [
+        -2.0,
+        0.3535
+      ],
+      [
+        -1.5,
+        0.4784
+      ],
+      [
+        -1.0,
+        0.6553
+      ],
+      [
+        -0.5,
+        0.8836
+      ],
+      [
+        0.0,
+        1.145
+      ],
+      [
+        0.5,
+        1.4064
+      ],
+      [
+        1.0,
+        1.6347
+      ],
+      [
+        1.5,
+        1.8116
+      ],
+      [
+        2.0,
+        1.9365
+      ],
+      [
+        2.5,
+        2.0189
+      ]
+    ],
+    "b": [
+      [
+        -2.5,
+        0.2731
+      ],
+      [
+        -2.0,
+        0.3537
+      ],
+      [
+        -1.5,
+        0.4742
+      ],
+      [
+        -1.0,
+        0.6436
+      ],
+      [
+        -0.5,
+        0.862
+      ],
+      [
+        0.0,
+        1.1138
+      ],
+      [
+        0.5,
+        1.3697
+      ],
+      [
+        1.0,
+        1.5981
+      ],
+      [
+        1.5,
+        1.7798
+      ],
+      [
+        2.0,
+        1.9115
+      ],
+      [
+        2.5,
+        2.0006
+      ]
+    ]
+  },
+  "orangeMaskRGB": [
+    0.16,
+    0.46,
+    0.9
+  ],
+  "grain": {
+    "baseStrength": 0.044,
+    "clumpScale": 1.35,
+    "shadowBias": 0.35,
+    "highlightRolloff": 0.65,
+    "colorCorrelation": 0.52,
+    "modelVersion": 1
+  },
+  "halation": {
+    "enabled": true,
+    "strength": 0.05,
+    "threshold": 0.92,
+    "radius": 2.2,
+    "tintRGB": [
+      1.0,
+      0.34,
+      0.14
+    ]
+  },
+  "swatchHex": "#C99A45",
+  "swatchInkHex": "#1B1815",
+  "notes": "First core implementation target. Warm daylight balance with generous highlight shoulder."
+}

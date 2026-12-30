@@ -1,0 +1,203 @@
+{
+  "id": "fujicolor_pro_400h",
+  "name": "Fujicolor Pro 400H",
+  "manufacturer": "Fujifilm",
+  "category": "color_negative",
+  "processId": "c41",
+  "nominalISO": 400,
+  "availability": "legacy_discontinued",
+  "lastCheckedDate": "2026-12-30",
+  "catalogOrder": 11,
+  "isCoreTarget": false,
+  "isExtra": false,
+  "provenance": "estimated_from_published_graphs",
+  "provenanceNote": "Curve points, colour matrix, grain, and halation parameters are estimated approximations pending chart measurement.",
+  "latitudeStops": {
+    "under": -2.0,
+    "over": 3.0
+  },
+  "colorMatrix": [
+    [
+      0.99,
+      0.02,
+      -0.01
+    ],
+    [
+      -0.01,
+      1.03,
+      -0.02
+    ],
+    [
+      0.0,
+      0.02,
+      0.98
+    ]
+  ],
+  "characteristicCurve": {
+    "r": [
+      [
+        -2.5,
+        0.2996
+      ],
+      [
+        -2.0,
+        0.3852
+      ],
+      [
+        -1.5,
+        0.5072
+      ],
+      [
+        -1.0,
+        0.6709
+      ],
+      [
+        -0.5,
+        0.8735
+      ],
+      [
+        0.0,
+        1.1007
+      ],
+      [
+        0.5,
+        1.329
+      ],
+      [
+        1.0,
+        1.5342
+      ],
+      [
+        1.5,
+        1.7012
+      ],
+      [
+        2.0,
+        1.8265
+      ],
+      [
+        2.5,
+        1.9147
+      ]
+    ],
+    "g": [
+      [
+        -2.5,
+        0.2955
+      ],
+      [
+        -2.0,
+        0.3812
+      ],
+      [
+        -1.5,
+        0.5044
+      ],
+      [
+        -1.0,
+        0.6709
+      ],
+      [
+        -0.5,
+        0.8779
+      ],
+      [
+        0.0,
+        1.11
+      ],
+      [
+        0.5,
+        1.3421
+      ],
+      [
+        1.0,
+        1.5491
+      ],
+      [
+        1.5,
+        1.7156
+      ],
+      [
+        2.0,
+        1.8388
+      ],
+      [
+        2.5,
+        1.9245
+      ]
+    ],
+    "b": [
+      [
+        -2.5,
+        0.309
+      ],
+      [
+        -2.0,
+        0.3977
+      ],
+      [
+        -1.5,
+        0.5231
+      ],
+      [
+        -1.0,
+        0.6895
+      ],
+      [
+        -0.5,
+        0.8932
+      ],
+      [
+        0.0,
+        1.1192
+      ],
+      [
+        0.5,
+        1.3442
+      ],
+      [
+        1.0,
+        1.5453
+      ],
+      [
+        1.5,
+        1.7084
+      ],
+      [
+        2.0,
+        1.8306
+      ],
+      [
+        2.5,
+        1.9168
+      ]
+    ]
+  },
+  "orangeMaskRGB": [
+    0.18,
+    0.44,
+    0.84
+  ],
+  "grain": {
+    "baseStrength": 0.036,
+    "clumpScale": 1.22,
+    "shadowBias": 0.35,
+    "highlightRolloff": 0.65,
+    "colorCorrelation": 0.52,
+    "modelVersion": 1
+  },
+  "halation": {
+    "enabled": true,
+    "strength": 0.035,
+    "threshold": 0.92,
+    "radius": 2.2,
+    "tintRGB": [
+      1.0,
+      0.34,
+      0.14
+    ]
+  },
+  "swatchHex": "#7C9A90",
+  "swatchInkHex": "#1B1815",
+  "notes": "Discontinued by Fujifilm. Marked legacy for archival reference only; verify status periodically."
+}

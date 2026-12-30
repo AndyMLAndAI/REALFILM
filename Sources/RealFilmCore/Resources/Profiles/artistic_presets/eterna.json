@@ -1,0 +1,11 @@
+{
+  "id": "eterna",
+  "name": "Eterna",
+  "isFilmStock": false,
+  "provenance": "artistically_tuned",
+  "label": "Digital camera recipe \u2014 not a film stock",
+  "contrast": 0.84,
+  "saturation": 0.78,
+  "warmth": -0.01,
+  "notes": "Low-contrast cinema digital recipe; not a film stock."
+}

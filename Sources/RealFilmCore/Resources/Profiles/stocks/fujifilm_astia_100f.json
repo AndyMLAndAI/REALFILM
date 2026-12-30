@@ -1,0 +1,203 @@
+{
+  "id": "fujifilm_astia_100f",
+  "name": "Fujifilm Astia 100F",
+  "manufacturer": "Fujifilm",
+  "category": "color_reversal",
+  "processId": "e6",
+  "nominalISO": 100,
+  "availability": "legacy_discontinued",
+  "lastCheckedDate": "2026-12-30",
+  "catalogOrder": 10,
+  "isCoreTarget": false,
+  "isExtra": false,
+  "provenance": "estimated_from_published_graphs",
+  "provenanceNote": "Curve points, colour matrix, grain, and halation parameters are estimated approximations pending chart measurement.",
+  "latitudeStops": {
+    "under": -1.0,
+    "over": 1.2
+  },
+  "colorMatrix": [
+    [
+      1.02,
+      -0.01,
+      -0.01
+    ],
+    [
+      0.0,
+      1.01,
+      -0.01
+    ],
+    [
+      -0.01,
+      0.0,
+      1.01
+    ]
+  ],
+  "characteristicCurve": {
+    "r": [
+      [
+        -2.5,
+        2.517
+      ],
+      [
+        -2.0,
+        2.4218
+      ],
+      [
+        -1.5,
+        2.2693
+      ],
+      [
+        -1.0,
+        2.0414
+      ],
+      [
+        -0.5,
+        1.7347
+      ],
+      [
+        0.0,
+        1.375
+      ],
+      [
+        0.5,
+        1.0153
+      ],
+      [
+        1.0,
+        0.7086
+      ],
+      [
+        1.5,
+        0.4807
+      ],
+      [
+        2.0,
+        0.3282
+      ],
+      [
+        2.5,
+        0.233
+      ]
+    ],
+    "g": [
+      [
+        -2.5,
+        2.5241
+      ],
+      [
+        -2.0,
+        2.4313
+      ],
+      [
+        -1.5,
+        2.2804
+      ],
+      [
+        -1.0,
+        2.0521
+      ],
+      [
+        -0.5,
+        1.7415
+      ],
+      [
+        0.0,
+        1.375
+      ],
+      [
+        0.5,
+        1.0085
+      ],
+      [
+        1.0,
+        0.6979
+      ],
+      [
+        1.5,
+        0.4696
+      ],
+      [
+        2.0,
+        0.3187
+      ],
+      [
+        2.5,
+        0.2259
+      ]
+    ],
+    "b": [
+      [
+        -2.5,
+        2.5133
+      ],
+      [
+        -2.0,
+        2.417
+      ],
+      [
+        -1.5,
+        2.2636
+      ],
+      [
+        -1.0,
+        2.036
+      ],
+      [
+        -0.5,
+        1.7313
+      ],
+      [
+        0.0,
+        1.375
+      ],
+      [
+        0.5,
+        1.0187
+      ],
+      [
+        1.0,
+        0.714
+      ],
+      [
+        1.5,
+        0.4864
+      ],
+      [
+        2.0,
+        0.333
+      ],
+      [
+        2.5,
+        0.2367
+      ]
+    ]
+  },
+  "orangeMaskRGB": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "grain": {
+    "baseStrength": 0.02,
+    "clumpScale": 1.02,
+    "shadowBias": 0.35,
+    "highlightRolloff": 0.5,
+    "colorCorrelation": 0.62,
+    "modelVersion": 1
+  },
+  "halation": {
+    "enabled": true,
+    "strength": 0.02,
+    "threshold": 0.92,
+    "radius": 2.2,
+    "tintRGB": [
+      1.0,
+      0.34,
+      0.14
+    ]
+  },
+  "swatchHex": "#A47D72",
+  "swatchInkHex": "#FDFBF7",
+  "notes": "Legacy/discontinued E-6 soft-contrast transparency retained for archival reference."
+}

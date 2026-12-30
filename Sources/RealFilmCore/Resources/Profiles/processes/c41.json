@@ -1,0 +1,15 @@
+{
+  "id": "c41",
+  "name": "C-41",
+  "kind": "color_negative",
+  "standardTempC": 38.0,
+  "standardDurationSec": 195,
+  "pushPullContrastPerStop": 0.14,
+  "pushPullDensityPerStop": 0.22,
+  "pushPullGrainMultiplierPerStop": 0.18,
+  "hasOrangeMask": true,
+  "isReversal": false,
+  "isMonochrome": false,
+  "provenance": "estimated_from_published_graphs",
+  "provenanceNote": "Nominal bath temperature/time (38.0 C / 3 min 15 s) from published C-41 specs; push/pull curve deltas are estimated approximations."
+}

@@ -1,0 +1,203 @@
+{
+  "id": "cinestill_800t",
+  "name": "CineStill 800T",
+  "manufacturer": "CineStill",
+  "category": "color_negative",
+  "processId": "c41",
+  "nominalISO": 800,
+  "availability": "active",
+  "lastCheckedDate": "2026-12-30",
+  "catalogOrder": 17,
+  "isCoreTarget": false,
+  "isExtra": false,
+  "provenance": "artistically_tuned",
+  "provenanceNote": "Curve points, colour matrix, grain, and halation parameters are estimated approximations pending chart measurement.",
+  "latitudeStops": {
+    "under": -2.0,
+    "over": 3.0
+  },
+  "colorMatrix": [
+    [
+      0.95,
+      0.03,
+      0.02
+    ],
+    [
+      -0.02,
+      1.0,
+      0.02
+    ],
+    [
+      0.02,
+      0.02,
+      0.96
+    ]
+  ],
+  "characteristicCurve": {
+    "r": [
+      [
+        -2.5,
+        0.2711
+      ],
+      [
+        -2.0,
+        0.3516
+      ],
+      [
+        -1.5,
+        0.4726
+      ],
+      [
+        -1.0,
+        0.6434
+      ],
+      [
+        -0.5,
+        0.8641
+      ],
+      [
+        0.0,
+        1.1188
+      ],
+      [
+        0.5,
+        1.3768
+      ],
+      [
+        1.0,
+        1.6062
+      ],
+      [
+        1.5,
+        1.7874
+      ],
+      [
+        2.0,
+        1.9179
+      ],
+      [
+        2.5,
+        2.0055
+      ]
+    ],
+    "g": [
+      [
+        -2.5,
+        0.2711
+      ],
+      [
+        -2.0,
+        0.3535
+      ],
+      [
+        -1.5,
+        0.4784
+      ],
+      [
+        -1.0,
+        0.6553
+      ],
+      [
+        -0.5,
+        0.8836
+      ],
+      [
+        0.0,
+        1.145
+      ],
+      [
+        0.5,
+        1.4064
+      ],
+      [
+        1.0,
+        1.6347
+      ],
+      [
+        1.5,
+        1.8116
+      ],
+      [
+        2.0,
+        1.9365
+      ],
+      [
+        2.5,
+        2.0189
+      ]
+    ],
+    "b": [
+      [
+        -2.5,
+        0.2894
+      ],
+      [
+        -2.0,
+        0.3785
+      ],
+      [
+        -1.5,
+        0.5102
+      ],
+      [
+        -1.0,
+        0.6919
+      ],
+      [
+        -0.5,
+        0.9203
+      ],
+      [
+        0.0,
+        1.1762
+      ],
+      [
+        0.5,
+        1.428
+      ],
+      [
+        1.0,
+        1.6464
+      ],
+      [
+        1.5,
+        1.8158
+      ],
+      [
+        2.0,
+        1.9363
+      ],
+      [
+        2.5,
+        2.0169
+      ]
+    ]
+  },
+  "orangeMaskRGB": [
+    0.17,
+    0.42,
+    0.8
+  ],
+  "grain": {
+    "baseStrength": 0.058,
+    "clumpScale": 1.42,
+    "shadowBias": 0.35,
+    "highlightRolloff": 0.65,
+    "colorCorrelation": 0.52,
+    "modelVersion": 1
+  },
+  "halation": {
+    "enabled": true,
+    "strength": 0.22,
+    "threshold": 0.76,
+    "radius": 3.8,
+    "tintRGB": [
+      1.0,
+      0.22,
+      0.08
+    ]
+  },
+  "swatchHex": "#3C4E63",
+  "swatchInkHex": "#FDFBF7",
+  "notes": "Motion-picture-derived tungsten stock with remjet removed, yielding pronounced red highlight halation."
+}

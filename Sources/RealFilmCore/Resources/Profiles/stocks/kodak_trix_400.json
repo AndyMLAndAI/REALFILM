@@ -1,0 +1,203 @@
+{
+  "id": "kodak_trix_400",
+  "name": "Kodak Tri-X 400",
+  "manufacturer": "Kodak",
+  "category": "bw_negative",
+  "processId": "bw",
+  "nominalISO": 400,
+  "availability": "active",
+  "lastCheckedDate": "2026-12-30",
+  "catalogOrder": 7,
+  "isCoreTarget": false,
+  "isExtra": false,
+  "provenance": "estimated_from_published_graphs",
+  "provenanceNote": "Curve points, colour matrix, grain, and halation parameters are estimated approximations pending chart measurement.",
+  "latitudeStops": {
+    "under": -2.0,
+    "over": 3.0
+  },
+  "colorMatrix": [
+    [
+      0.31,
+      0.56,
+      0.13
+    ],
+    [
+      0.31,
+      0.56,
+      0.13
+    ],
+    [
+      0.31,
+      0.56,
+      0.13
+    ]
+  ],
+  "characteristicCurve": {
+    "r": [
+      [
+        -2.5,
+        0.2739
+      ],
+      [
+        -2.0,
+        0.3524
+      ],
+      [
+        -1.5,
+        0.476
+      ],
+      [
+        -1.0,
+        0.6577
+      ],
+      [
+        -0.5,
+        0.899
+      ],
+      [
+        0.0,
+        1.18
+      ],
+      [
+        0.5,
+        1.461
+      ],
+      [
+        1.0,
+        1.7023
+      ],
+      [
+        1.5,
+        1.884
+      ],
+      [
+        2.0,
+        2.0076
+      ],
+      [
+        2.5,
+        2.0861
+      ]
+    ],
+    "g": [
+      [
+        -2.5,
+        0.268
+      ],
+      [
+        -2.0,
+        0.3447
+      ],
+      [
+        -1.5,
+        0.4671
+      ],
+      [
+        -1.0,
+        0.6493
+      ],
+      [
+        -0.5,
+        0.8937
+      ],
+      [
+        0.0,
+        1.18
+      ],
+      [
+        0.5,
+        1.4663
+      ],
+      [
+        1.0,
+        1.7107
+      ],
+      [
+        1.5,
+        1.8929
+      ],
+      [
+        2.0,
+        2.0153
+      ],
+      [
+        2.5,
+        2.092
+      ]
+    ],
+    "b": [
+      [
+        -2.5,
+        0.277
+      ],
+      [
+        -2.0,
+        0.3564
+      ],
+      [
+        -1.5,
+        0.4806
+      ],
+      [
+        -1.0,
+        0.662
+      ],
+      [
+        -0.5,
+        0.9017
+      ],
+      [
+        0.0,
+        1.18
+      ],
+      [
+        0.5,
+        1.4583
+      ],
+      [
+        1.0,
+        1.698
+      ],
+      [
+        1.5,
+        1.8794
+      ],
+      [
+        2.0,
+        2.0036
+      ],
+      [
+        2.5,
+        2.083
+      ]
+    ]
+  },
+  "orangeMaskRGB": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "grain": {
+    "baseStrength": 0.062,
+    "clumpScale": 1.5,
+    "shadowBias": 0.3,
+    "highlightRolloff": 0.65,
+    "colorCorrelation": 1.0,
+    "modelVersion": 1
+  },
+  "halation": {
+    "enabled": true,
+    "strength": 0.04,
+    "threshold": 0.92,
+    "radius": 2.2,
+    "tintRGB": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "swatchHex": "#2B2926",
+  "swatchInkHex": "#F1ECE3",
+  "notes": "Classic cubic silver-halide grain structure with pronounced midtone bite."
+}

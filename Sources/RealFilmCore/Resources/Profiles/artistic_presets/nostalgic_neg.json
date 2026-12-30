@@ -1,0 +1,11 @@
+{
+  "id": "nostalgic_neg",
+  "name": "Nostalgic Neg",
+  "isFilmStock": false,
+  "provenance": "artistically_tuned",
+  "label": "Digital camera recipe \u2014 not a film stock",
+  "contrast": 0.96,
+  "saturation": 1.04,
+  "warmth": 0.06,
+  "notes": "Amber-highlight digital recipe; not a film stock."
+}

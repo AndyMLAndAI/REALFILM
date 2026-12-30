@@ -1,0 +1,20 @@
+{
+  "id": "linear_flat",
+  "name": "Flat Linear Scan",
+  "description": "Neutral base inversion \u00b7 minimal print shaping",
+  "hardwareInspiredNotCalibrated": false,
+  "provenance": "artistically_tuned",
+  "contrast": 0.88,
+  "blackPoint": 0.0,
+  "whitePoint": 1.0,
+  "warmth": 0.0,
+  "tint": 0.0,
+  "saturation": 0.92,
+  "shadowLift": 0.04,
+  "highlightRolloff": 0.05,
+  "channelGainRGB": [
+    1.0,
+    1.0,
+    1.0
+  ]
+}

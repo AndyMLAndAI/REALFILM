@@ -1,0 +1,203 @@
+{
+  "id": "kodak_vision3_500t",
+  "name": "Kodak Vision3 500T",
+  "manufacturer": "Kodak",
+  "category": "color_negative",
+  "processId": "ecn2",
+  "nominalISO": 500,
+  "availability": "active",
+  "lastCheckedDate": "2026-12-30",
+  "catalogOrder": 18,
+  "isCoreTarget": false,
+  "isExtra": true,
+  "provenance": "estimated_from_published_graphs",
+  "provenanceNote": "Curve points, colour matrix, grain, and halation parameters are estimated approximations pending chart measurement.",
+  "latitudeStops": {
+    "under": -2.5,
+    "over": 3.5
+  },
+  "colorMatrix": [
+    [
+      0.96,
+      0.02,
+      0.02
+    ],
+    [
+      -0.01,
+      1.0,
+      0.01
+    ],
+    [
+      0.01,
+      0.02,
+      0.97
+    ]
+  ],
+  "characteristicCurve": {
+    "r": [
+      [
+        -2.5,
+        0.3232
+      ],
+      [
+        -2.0,
+        0.4128
+      ],
+      [
+        -1.5,
+        0.5366
+      ],
+      [
+        -1.0,
+        0.6982
+      ],
+      [
+        -0.5,
+        0.8943
+      ],
+      [
+        0.0,
+        1.1122
+      ],
+      [
+        0.5,
+        1.3318
+      ],
+      [
+        1.0,
+        1.5325
+      ],
+      [
+        1.5,
+        1.7001
+      ],
+      [
+        2.0,
+        1.8299
+      ],
+      [
+        2.5,
+        1.9245
+      ]
+    ],
+    "g": [
+      [
+        -2.5,
+        0.3217
+      ],
+      [
+        -2.0,
+        0.4128
+      ],
+      [
+        -1.5,
+        0.5394
+      ],
+      [
+        -1.0,
+        0.7054
+      ],
+      [
+        -0.5,
+        0.9069
+      ],
+      [
+        0.0,
+        1.13
+      ],
+      [
+        0.5,
+        1.3531
+      ],
+      [
+        1.0,
+        1.5546
+      ],
+      [
+        1.5,
+        1.7206
+      ],
+      [
+        2.0,
+        1.8472
+      ],
+      [
+        2.5,
+        1.9383
+      ]
+    ],
+    "b": [
+      [
+        -2.5,
+        0.341
+      ],
+      [
+        -2.0,
+        0.4368
+      ],
+      [
+        -1.5,
+        0.5672
+      ],
+      [
+        -1.0,
+        0.7347
+      ],
+      [
+        -0.5,
+        0.9344
+      ],
+      [
+        0.0,
+        1.152
+      ],
+      [
+        0.5,
+        1.3676
+      ],
+      [
+        1.0,
+        1.5616
+      ],
+      [
+        1.5,
+        1.7218
+      ],
+      [
+        2.0,
+        1.845
+      ],
+      [
+        2.5,
+        1.9345
+      ]
+    ]
+  },
+  "orangeMaskRGB": [
+    0.18,
+    0.44,
+    0.86
+  ],
+  "grain": {
+    "baseStrength": 0.04,
+    "clumpScale": 1.22,
+    "shadowBias": 0.35,
+    "highlightRolloff": 0.65,
+    "colorCorrelation": 0.52,
+    "modelVersion": 1
+  },
+  "halation": {
+    "enabled": true,
+    "strength": 0.015,
+    "threshold": 0.92,
+    "radius": 2.2,
+    "tintRGB": [
+      1.0,
+      0.34,
+      0.14
+    ]
+  },
+  "swatchHex": "#333B48",
+  "swatchInkHex": "#FDFBF7",
+  "notes": "Optional ECN-2 motion-picture stock (outside the core 17). Retains remjet anti-halation layer."
+}

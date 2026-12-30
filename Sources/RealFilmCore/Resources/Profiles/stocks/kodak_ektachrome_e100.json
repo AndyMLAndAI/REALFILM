@@ -1,0 +1,203 @@
+{
+  "id": "kodak_ektachrome_e100",
+  "name": "Kodak Ektachrome E100",
+  "manufacturer": "Kodak",
+  "category": "color_reversal",
+  "processId": "e6",
+  "nominalISO": 100,
+  "availability": "active",
+  "lastCheckedDate": "2026-12-30",
+  "catalogOrder": 6,
+  "isCoreTarget": false,
+  "isExtra": false,
+  "provenance": "estimated_from_published_graphs",
+  "provenanceNote": "Curve points, colour matrix, grain, and halation parameters are estimated approximations pending chart measurement.",
+  "latitudeStops": {
+    "under": -1.0,
+    "over": 1.0
+  },
+  "colorMatrix": [
+    [
+      1.05,
+      -0.03,
+      -0.02
+    ],
+    [
+      -0.02,
+      1.04,
+      -0.02
+    ],
+    [
+      -0.02,
+      -0.02,
+      1.04
+    ]
+  ],
+  "characteristicCurve": {
+    "r": [
+      [
+        -2.5,
+        2.7554
+      ],
+      [
+        -2.0,
+        2.6716
+      ],
+      [
+        -1.5,
+        2.5225
+      ],
+      [
+        -1.0,
+        2.2766
+      ],
+      [
+        -0.5,
+        1.9173
+      ],
+      [
+        0.0,
+        1.475
+      ],
+      [
+        0.5,
+        1.0327
+      ],
+      [
+        1.0,
+        0.6734
+      ],
+      [
+        1.5,
+        0.4275
+      ],
+      [
+        2.0,
+        0.2784
+      ],
+      [
+        2.5,
+        0.1946
+      ]
+    ],
+    "g": [
+      [
+        -2.5,
+        2.7613
+      ],
+      [
+        -2.0,
+        2.6803
+      ],
+      [
+        -1.5,
+        2.5339
+      ],
+      [
+        -1.0,
+        2.2886
+      ],
+      [
+        -0.5,
+        1.9255
+      ],
+      [
+        0.0,
+        1.475
+      ],
+      [
+        0.5,
+        1.0245
+      ],
+      [
+        1.0,
+        0.6614
+      ],
+      [
+        1.5,
+        0.4161
+      ],
+      [
+        2.0,
+        0.2697
+      ],
+      [
+        2.5,
+        0.1887
+      ]
+    ],
+    "b": [
+      [
+        -2.5,
+        2.7523
+      ],
+      [
+        -2.0,
+        2.6671
+      ],
+      [
+        -1.5,
+        2.5167
+      ],
+      [
+        -1.0,
+        2.2706
+      ],
+      [
+        -0.5,
+        1.9132
+      ],
+      [
+        0.0,
+        1.475
+      ],
+      [
+        0.5,
+        1.0368
+      ],
+      [
+        1.0,
+        0.6794
+      ],
+      [
+        1.5,
+        0.4333
+      ],
+      [
+        2.0,
+        0.2829
+      ],
+      [
+        2.5,
+        0.1977
+      ]
+    ]
+  },
+  "orangeMaskRGB": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "grain": {
+    "baseStrength": 0.022,
+    "clumpScale": 1.05,
+    "shadowBias": 0.35,
+    "highlightRolloff": 0.5,
+    "colorCorrelation": 0.62,
+    "modelVersion": 1
+  },
+  "halation": {
+    "enabled": true,
+    "strength": 0.02,
+    "threshold": 0.92,
+    "radius": 2.2,
+    "tintRGB": [
+      1.0,
+      0.34,
+      0.14
+    ]
+  },
+  "swatchHex": "#416B91",
+  "swatchInkHex": "#FDFBF7",
+  "notes": "Neutral-cool E-6 daylight transparency with tight exposure latitude."
+}

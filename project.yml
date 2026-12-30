@@ -1,0 +1,39 @@
+name: REALFILM
+options:
+  bundleIdPrefix: com.realfilm
+  deploymentTarget:
+    iOS: "26.0"
+  xcodeVersion: "26.0"
+  minimumXcodeGenVersion: "2.38.0"
+packages:
+  REALFILMCorePackage:
+    path: .
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Manual
+    ENABLE_USER_SCRIPT_SANDBOXING: "NO"
+targets:
+  REALFILM:
+    type: application
+    platform: iOS
+    deploymentTarget: "26.0"
+    sources:
+      - path: Sources/REALFILMApp
+        excludes:
+          - Resources/Info.plist
+    dependencies:
+      - package: REALFILMCorePackage
+        product: RealFilmCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.realfilm.app
+        INFOPLIST_FILE: Sources/REALFILMApp/Resources/Info.plist
+        GENERATE_INFOPLIST_FILE: "NO"
+        TARGETED_DEVICE_FAMILY: "1"
+        SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: "NO"
+    scheme:
+      testTargets: []
