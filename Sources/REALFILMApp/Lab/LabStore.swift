@@ -1,6 +1,7 @@
 import Foundation
 import SwiftUI
 import UIKit
+import Photos
 import RealFilmCore
 
 enum RFTab: Int, Hashable {
@@ -29,6 +30,7 @@ final class LabStore: ObservableObject {
     @Published var activeNegative: RFNegNegative?
     @Published var negativePreviewImage: UIImage?
     @Published var positiveScanImage: UIImage?
+    @Published var thumbnailCache: [String: UIImage] = [:]
     @Published var isProcessing = false
     @Published var statusMessage: String?
     @Published var statusIsError = false
@@ -133,17 +135,18 @@ final class LabStore: ObservableObject {
 
     /// Loads a new stock. If the active roll already contains exposed frames on another stock,
     /// starts a fresh roll rather than overwriting prior roll metadata.
-    func loadStock(_ stock: FilmStockProfile) {
+    func loadStock(_ stock: FilmStockProfile, exposureIndexISO customEI: Int? = nil) {
+        let ei = customEI ?? stock.nominalISO
         activeStockID = stock.id
-        exposureIndexISO = stock.nominalISO
+        exposureIndexISO = ei
         pendingProcessID = stock.processId
 
         if let idx = rolls.firstIndex(where: { $0.id == activeRollID }) {
             if rolls[idx].frames.isEmpty {
                 rolls[idx].stockId = stock.id
                 rolls[idx].processId = stock.processId
-                rolls[idx].exposureIndex = stock.nominalISO
-            } else if rolls[idx].stockId != stock.id {
+                rolls[idx].exposureIndex = ei
+            } else if rolls[idx].stockId != stock.id || rolls[idx].exposureIndex != ei {
                 rolls[idx].status = .undeveloped
                 let nextNum = (rolls.map(\.number).max() ?? 14) + 1
                 let newRoll = RollRecord(
@@ -151,7 +154,7 @@ final class LabStore: ObservableObject {
                     number: nextNum,
                     stockId: stock.id,
                     processId: stock.processId,
-                    exposureIndex: stock.nominalISO,
+                    exposureIndex: ei,
                     frameCapacity: 36,
                     status: .loaded,
                     createdAtISO8601: Self.isoNow(),
@@ -162,7 +165,83 @@ final class LabStore: ObservableObject {
             }
             saveRolls()
         }
-        setStatus("Loaded \(stock.name) (EI \(stock.nominalISO)).")
+        setStatus("Loaded \(stock.name) (EI \(ei)).")
+    }
+
+    func archiveRoll(id: String) {
+        guard let idx = rolls.firstIndex(where: { $0.id == id }) else { return }
+        rolls[idx].status = .archived
+        saveRolls()
+        setStatus("Archived \(rolls[idx].title).")
+    }
+
+    /// Generates a real contact-sheet thumbnail asynchronously from `.rfneg` without modifying it.
+    func ensureThumbnail(for frame: FrameRecord) {
+        if thumbnailCache[frame.id] != nil { return }
+        let url = negativesDir.appendingPathComponent(frame.rfnegRelativePath, isDirectory: true)
+        guard let stock = catalog.stock(id: frame.stockId),
+              let process = catalog.process(id: frame.processId),
+              let scanner = catalog.scanner(id: frame.lastScannerId) ?? catalog.scanners.first else { return }
+
+        Task.detached(priority: .utility) {
+            guard let neg = try? RFNegNegative.readBundle(from: url, verifyChecksum: false) else { return }
+            let scanned = FilmPipeline.scan(negative: neg, stock: stock, process: process, scanner: scanner, encodeSRGB: true)
+            let img = ImageBridge.makeUIImage(fromSRGBFloat: scanned, width: neg.manifest.width, height: neg.manifest.height)
+            if let img {
+                await MainActor.run {
+                    self.thumbnailCache[frame.id] = img
+                }
+            }
+        }
+    }
+
+    /// Renders a live preview of the current scene through ANY catalog stock without mutating rolls or negatives.
+    func renderStockPreview(for stock: FilmStockProfile, exposureIndexISO: Int) async -> UIImage? {
+        guard let process = catalog.process(id: stock.processId),
+              let scanner = activeScanner ?? catalog.scanners.first else { return nil }
+        let src = ImageBridge.makeSyntheticLinearTestScene(width: 480, height: 320)
+        return await Task.detached(priority: .userInitiated) {
+            let latent = FilmPipeline.expose(linearRGB: src.rgb, width: src.width, height: src.height, stock: stock, exposureIndexISO: exposureIndexISO)
+            let meta = CaptureMetadata(
+                lensEquivalentMM: "48mm", shutterSpeedLabel: "1/250", sensorISO: 100,
+                focusMode: "AF", captureFormat: "Preview", deviceModel: "Preview",
+                capturedAtISO8601: "2026-12-30T00:00:00Z"
+            )
+            let neg = FilmPipeline.develop(
+                latent: latent, stock: stock, process: process, pushPullStops: 0,
+                grainSeed: UInt64(stock.nominalISO * 31 + 17),
+                frameId: "PREVIEW", rollId: "PREVIEW", frameNumber: 0,
+                captureMetadata: meta
+            )
+            let srgb = FilmPipeline.scan(negative: neg, stock: stock, process: process, scanner: scanner, encodeSRGB: true)
+            return ImageBridge.makeUIImage(fromSRGBFloat: srgb, width: src.width, height: src.height)
+        }.value
+    }
+
+    func saveExportToPhotos(url: URL) async {
+        let ext = url.pathExtension.lowercased()
+        guard ["jpg", "jpeg", "tiff", "tif", "png", "heic"].contains(ext) else {
+            setStatus("Photos library only accepts image files (JPEG/TIFF). Use Share for .rfneg or DNG.", isError: true)
+            return
+        }
+        let status = await PHPhotoLibrary.requestAuthorization(for: .addOnly)
+        guard status == .authorized || status == .limited else {
+            setStatus("Photos add-only permission denied. Enable in iOS Settings.", isError: true)
+            return
+        }
+        do {
+            try await PHPhotoLibrary.shared().performChanges {
+                PHAssetChangeRequest.creationRequestForAssetFromImage(atFileURL: url)
+            }
+            setStatus("Saved \(url.lastPathComponent) to Photos.")
+        } catch {
+            setStatus("Photos save failed: \(error.localizedDescription)", isError: true)
+        }
+    }
+
+    func clearThumbnailCache() {
+        thumbnailCache.removeAll()
+        setStatus("Cleared in-memory thumbnail cache.")
     }
 
     func recordExposedFrame(
@@ -393,6 +472,9 @@ final class LabStore: ObservableObject {
             await MainActor.run {
                 self.negativePreviewImage = negImg
                 self.positiveScanImage = posImg
+                if let fid = self.selectedFrame?.id, let posImg {
+                    self.thumbnailCache[fid] = posImg
+                }
                 self.isProcessing = false
             }
         }

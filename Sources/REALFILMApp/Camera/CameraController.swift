@@ -82,7 +82,7 @@ final class CameraSessionCoordinator: NSObject, @unchecked Sendable {
         }
     }
 
-    func applyControls(iso: Float, shutterDenom: Int, manualFocus: Bool, lensPosition: Float, onError: @escaping @Sendable (String) -> Void) {
+    func applyControls(iso: Float, shutterDenom: Int, evBias: Float, manualFocus: Bool, lensPosition: Float, onError: @escaping @Sendable (String) -> Void) {
         queue.async { [weak self] in
             guard let device = self?.activeDevice else { return }
             do {
@@ -94,6 +94,8 @@ final class CameraSessionCoordinator: NSObject, @unchecked Sendable {
                     let clampedDur = CMTimeClampToRange(targetDur, range: range)
                     device.setExposureModeCustom(duration: clampedDur, iso: clampedISO, completionHandler: nil)
                 }
+                let clampedBias = max(device.minExposureTargetBias, min(device.maxExposureTargetBias, evBias))
+                device.setExposureTargetBias(clampedBias, completionHandler: nil)
                 if manualFocus && device.isFocusModeSupported(.locked) {
                     device.setFocusModeLocked(lensPosition: max(0, min(1, lensPosition)), completionHandler: nil)
                 } else if !manualFocus && device.isFocusModeSupported(.continuousAutoFocus) {
@@ -102,6 +104,27 @@ final class CameraSessionCoordinator: NSObject, @unchecked Sendable {
                 device.unlockForConfiguration()
             } catch {
                 onError("Camera control lock failed: \(error.localizedDescription)")
+            }
+        }
+    }
+
+    func focusAndExpose(normalizedPoint: CGPoint, onError: @escaping @Sendable (String) -> Void) {
+        queue.async { [weak self] in
+            guard let device = self?.activeDevice else { return }
+            do {
+                try device.lockForConfiguration()
+                let clamped = CGPoint(x: max(0, min(1, normalizedPoint.x)), y: max(0, min(1, normalizedPoint.y)))
+                if device.isFocusPointOfInterestSupported && device.isFocusModeSupported(.autoFocus) {
+                    device.focusPointOfInterest = clamped
+                    device.focusMode = .autoFocus
+                }
+                if device.isExposurePointOfInterestSupported && device.isExposureModeSupported(.autoExpose) {
+                    device.exposurePointOfInterest = clamped
+                    device.exposureMode = .autoExpose
+                }
+                device.unlockForConfiguration()
+            } catch {
+                onError("Tap-to-focus failed: \(error.localizedDescription)")
             }
         }
     }
@@ -186,6 +209,8 @@ final class CameraController: ObservableObject {
     @Published var sensorISO: Int = 100
     @Published var isManualFocus = false
     @Published var manualLensPosition: Float = 0.72
+    @Published var evCompensation: Float = 0.0
+    @Published var timerSeconds: Int = 0
     @Published var preferProRAW = true
     @Published var showGrid = false
 
@@ -260,9 +285,18 @@ final class CameraController: ObservableObject {
         coordinator.applyControls(
             iso: Float(sensorISO),
             shutterDenom: shutterDenom,
+            evBias: evCompensation,
             manualFocus: isManualFocus,
             lensPosition: manualLensPosition
         ) { msg in
+            Task { @MainActor in self.lastError = msg }
+        }
+        #endif
+    }
+
+    func tapToFocus(normalizedPoint: CGPoint) {
+        #if !targetEnvironment(simulator)
+        coordinator.focusAndExpose(normalizedPoint: normalizedPoint) { msg in
             Task { @MainActor in self.lastError = msg }
         }
         #endif

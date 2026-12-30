@@ -85,6 +85,21 @@ struct ExportView: View {
                             .foregroundStyle(RFTheme.accent)
                             .frame(minHeight: 44)
                     }
+                    if ["jpg", "jpeg", "tiff", "tif"].contains(exported.pathExtension.lowercased()) {
+                        Button {
+                            Task { await lab.saveExportToPhotos(url: exported) }
+                        } label: {
+                            Label("Save to Photos library", systemImage: "photo.badge.plus")
+                                .font(.caption.weight(.medium))
+                                .foregroundStyle(RFTheme.ink)
+                                .frame(minHeight: 44)
+                        }
+                    }
+                }
+                if let msg = lab.statusMessage, !lab.statusIsError {
+                    Text(msg)
+                        .font(.caption)
+                        .foregroundStyle(RFTheme.ok)
                 }
             }
         }

@@ -4,6 +4,19 @@ import RealFilmCore
 struct FilmLibraryView: View {
     @EnvironmentObject private var lab: LabStore
     @State private var selectedProcessFilter: String? = nil
+    @State private var searchQuery: String = ""
+
+    private var filteredStocks: [FilmStockProfile] {
+        let byProc = lab.catalog.stocks(forProcessID: selectedProcessFilter)
+        let q = searchQuery.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        guard !q.isEmpty else { return byProc }
+        return byProc.filter {
+            $0.name.lowercased().contains(q)
+                || $0.manufacturer.lowercased().contains(q)
+                || $0.processId.lowercased().contains(q)
+                || "\($0.nominalISO)".contains(q)
+        }
+    }
 
     private let filters: [(String, String?)] = [
         ("All", nil),
@@ -44,7 +57,7 @@ struct FilmLibraryView: View {
 
             // Core 17-stock catalog + optional extras
             Section {
-                let shown = lab.catalog.stocks(forProcessID: selectedProcessFilter)
+                let shown = filteredStocks
                 ForEach(shown) { stock in
                     NavigationLink {
                         StockDetailView(stock: stock)
@@ -57,7 +70,7 @@ struct FilmLibraryView: View {
                 HStack {
                     Text(selectedProcessFilter == nil ? "FILM STOCKS · 17 CORE + 1 EXTRA" : "FILTERED FILM STOCKS")
                     Spacer()
-                    Text("\(lab.catalog.stocks(forProcessID: selectedProcessFilter).count) shown")
+                    Text("\(filteredStocks.count) shown")
                 }
                 .font(.caption2.weight(.semibold))
                 .foregroundStyle(RFTheme.ink3)
@@ -106,6 +119,7 @@ struct FilmLibraryView: View {
         .background(RFTheme.bg)
         .navigationTitle("Stocks")
         .navigationBarTitleDisplayMode(.large)
+        .searchable(text: $searchQuery, prompt: "Search stock, ISO, or process")
     }
 
     private func stockRow(_ stock: FilmStockProfile) -> some View {

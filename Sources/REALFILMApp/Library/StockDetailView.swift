@@ -4,19 +4,29 @@ import RealFilmCore
 struct StockDetailView: View {
     @EnvironmentObject private var lab: LabStore
     let stock: FilmStockProfile
+    @State private var renderedPreview: UIImage?
+    @State private var selectedEI: Int = 200
+
+    private var eiOptions: [Int] {
+        let base = Double(stock.nominalISO)
+        return [-1.0, 0.0, 1.0, 2.0].map { max(25, Int((base * pow(2.0, $0)).rounded())) }
+    }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
-                // Honest sample frame preview
+                // Live preview rendered through this specific stock JSON
                 VStack(alignment: .leading, spacing: 6) {
                     Group {
-                        if let img = lab.positiveScanImage {
+                        if let img = renderedPreview {
                             Image(uiImage: img)
                                 .resizable()
                                 .scaledToFill()
                         } else {
-                            RFTheme.surface2
+                            ZStack {
+                                RFTheme.surface2
+                                ProgressView()
+                            }
                         }
                     }
                     .aspectRatio(3.0 / 2.0, contentMode: .fit)
@@ -24,7 +34,7 @@ struct StockDetailView: View {
                     .overlay(RoundedRectangle(cornerRadius: RFTheme.rSharp).strokeBorder(RFTheme.border, lineWidth: 1))
 
                     HStack {
-                        Text("Active roll reference frame")
+                        Text("Live \(stock.shortName) preview · EI \(selectedEI)")
                             .font(.caption2)
                             .foregroundStyle(RFTheme.ink3)
                         Spacer()
@@ -82,6 +92,19 @@ struct StockDetailView: View {
 
                 HDCurveView(stock: stock)
 
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("EXPOSURE INDEX (EI) RATING")
+                        .font(.caption2.weight(.semibold))
+                        .tracking(0.6)
+                        .foregroundStyle(RFTheme.ink3)
+                    Picker("Exposure Index", selection: $selectedEI) {
+                        ForEach(eiOptions, id: \.self) { ei in
+                            Text(ei == stock.nominalISO ? "EI \(ei) (Box)" : "EI \(ei)").tag(ei)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+                }
+
                 SeededGrainView(stock: stock, seed: UInt64(stock.nominalISO * 31 + 17))
             }
             .padding(.horizontal, 16)
@@ -90,13 +113,19 @@ struct StockDetailView: View {
         .background(RFTheme.bg)
         .navigationTitle("Profile")
         .navigationBarTitleDisplayMode(.inline)
+        .task(id: "\(stock.id)_\(selectedEI)") {
+            if !eiOptions.contains(selectedEI) {
+                selectedEI = stock.nominalISO
+            }
+            renderedPreview = await lab.renderStockPreview(for: stock, exposureIndexISO: selectedEI)
+        }
         .safeAreaInset(edge: .bottom) {
             VStack {
                 Button {
-                    lab.loadStock(stock)
+                    lab.loadStock(stock, exposureIndexISO: selectedEI)
                     lab.selectedTab = .camera
                 } label: {
-                    Text(lab.activeStockID == stock.id ? "Loaded in Camera" : "Load into Camera")
+                    Text(lab.activeStockID == stock.id && lab.exposureIndexISO == selectedEI ? "Loaded in Camera" : "Load \(stock.shortName) at EI \(selectedEI)")
                         .font(.body.weight(.medium))
                         .frame(maxWidth: .infinity, minHeight: 50)
                 }

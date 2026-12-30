@@ -38,14 +38,25 @@ struct RollArchiveView: View {
                                     NegativeViewerView(targetFrame: frame)
                                 } label: {
                                     VStack(spacing: 2) {
-                                        RoundedRectangle(cornerRadius: RFTheme.rSharp)
-                                            .fill(RFTheme.wellSurface)
-                                            .aspectRatio(3.0 / 2.0, contentMode: .fit)
-                                            .overlay {
-                                                Text(frame.frameLabel)
-                                                    .font(.caption.monospaced())
-                                                    .foregroundStyle(RFTheme.wellInk)
+                                        Group {
+                                            if let thumb = lab.thumbnailCache[frame.id] {
+                                                Image(uiImage: thumb)
+                                                    .resizable()
+                                                    .scaledToFill()
+                                            } else {
+                                                RoundedRectangle(cornerRadius: RFTheme.rSharp)
+                                                    .fill(RFTheme.wellSurface)
+                                                    .overlay {
+                                                        Text(frame.frameLabel)
+                                                            .font(.caption.monospaced())
+                                                            .foregroundStyle(RFTheme.wellInk)
+                                                    }
                                             }
+                                        }
+                                        .aspectRatio(3.0 / 2.0, contentMode: .fit)
+                                        .clipShape(RoundedRectangle(cornerRadius: RFTheme.rSharp))
+                                        .overlay(RoundedRectangle(cornerRadius: RFTheme.rSharp).strokeBorder(RFTheme.border, lineWidth: 1))
+                                        .onAppear { lab.ensureThumbnail(for: frame) }
                                         Text(frame.grainSeedHex.prefix(8))
                                             .font(.system(size: 9, design: .monospaced))
                                             .foregroundStyle(RFTheme.ink3)
@@ -81,6 +92,15 @@ struct RollArchiveView: View {
                                 .font(.caption.weight(.medium))
                                 .foregroundStyle(RFTheme.accent)
                                 .frame(minHeight: 44)
+                            }
+                        }
+                    }
+                    .contextMenu {
+                        if roll.status != .archived {
+                            Button {
+                                lab.archiveRoll(id: roll.id)
+                            } label: {
+                                Label("Archive roll", systemImage: "archivebox")
                             }
                         }
                     }

@@ -11,10 +11,15 @@ struct CameraView: View {
     @State private var showNegativeSheet = false
     @State private var showSettingsSheet = false
     @State private var lastThumb: UIImage?
+    @State private var focusReticlePoint: CGPoint?
+    @State private var countdownRemaining: Int = 0
+    @State private var timerTask: Task<Void, Never>?
 
     private var reduceMotion: Bool { systemReduceMotion || lab.reduceMotionOverride }
     private let shutterOptions = [125, 250, 500, 1000]
     private let isoOptions = [50, 100, 200, 400, 800]
+    private let evOptions: [Float] = [-2.0, -1.0, -0.5, 0.0, 0.5, 1.0, 2.0]
+    private let timerOptions = [0, 3, 10]
 
     var body: some View {
         ZStack {
@@ -152,6 +157,41 @@ struct CameraView: View {
                     Color.black.opacity(0.95)
                         .transition(.opacity)
                 }
+
+                if let pt = focusReticlePoint {
+                    RoundedRectangle(cornerRadius: 2)
+                        .strokeBorder(RFTheme.accent, lineWidth: 1.5)
+                        .frame(width: 48, height: 48)
+                        .position(pt)
+                        .allowsHitTesting(false)
+                }
+
+                if countdownRemaining > 0 {
+                    Text("\(countdownRemaining)")
+                        .font(RFTheme.displayFont(.largeTitle, weight: .medium))
+                        .foregroundStyle(RFTheme.wellInk)
+                        .padding(18)
+                        .rfGlassCapsule()
+                }
+            }
+            .overlay {
+                GeometryReader { geo in
+                    Color.clear
+                        .contentShape(Rectangle())
+                        .gesture(
+                            SpatialTapGesture()
+                                .onEnded { value in
+                                    let pt = value.location
+                                    focusReticlePoint = pt
+                                    let nx = max(0, min(1, pt.x / max(1, geo.size.width)))
+                                    let ny = max(0, min(1, pt.y / max(1, geo.size.height)))
+                                    camera.tapToFocus(normalizedPoint: CGPoint(x: nx, y: ny))
+                                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.9) {
+                                        if focusReticlePoint == pt { focusReticlePoint = nil }
+                                    }
+                                }
+                        )
+                }
             }
             .aspectRatio(3.0 / 2.0, contentMode: .fit)
             .clipShape(RoundedRectangle(cornerRadius: RFTheme.rSharp))
@@ -262,6 +302,27 @@ struct CameraView: View {
                     .accessibilityLabel("\(lens.focalLengthMM) millimetre lens")
                 }
                 Spacer()
+                Button {
+                    if let idx = evOptions.firstIndex(of: camera.evCompensation) {
+                        camera.evCompensation = evOptions[(idx + 1) % evOptions.count]
+                    } else { camera.evCompensation = 0.0 }
+                    camera.applyPhysicalControls()
+                } label: {
+                    Text(String(format: "EV %+.1f", camera.evCompensation))
+                        .font(.caption2.monospaced().weight(.medium))
+                        .foregroundStyle(camera.evCompensation == 0 ? RFTheme.wellInk2 : RFTheme.accent)
+                        .frame(minWidth: 58, minHeight: 44)
+                }
+                Button {
+                    if let idx = timerOptions.firstIndex(of: camera.timerSeconds) {
+                        camera.timerSeconds = timerOptions[(idx + 1) % timerOptions.count]
+                    } else { camera.timerSeconds = 0 }
+                } label: {
+                    Text(camera.timerSeconds == 0 ? "Timer" : "\(camera.timerSeconds)s")
+                        .font(.caption2.monospaced().weight(.medium))
+                        .foregroundStyle(camera.timerSeconds == 0 ? RFTheme.wellInk2 : RFTheme.accent)
+                        .frame(minWidth: 44, minHeight: 44)
+                }
                 Text(camera.activeFormatLabel)
                     .font(.caption2.monospaced())
                     .foregroundStyle(RFTheme.wellInk2)
@@ -342,6 +403,23 @@ struct CameraView: View {
     }
 
     private func triggerCapture() {
+        if camera.timerSeconds > 0 && countdownRemaining == 0 {
+            countdownRemaining = camera.timerSeconds
+            timerTask?.cancel()
+            timerTask = Task { @MainActor in
+                while countdownRemaining > 0 {
+                    try? await Task.sleep(for: .seconds(1))
+                    if Task.isCancelled { return }
+                    countdownRemaining -= 1
+                }
+                executeShutter()
+            }
+            return
+        }
+        executeShutter()
+    }
+
+    private func executeShutter() {
         let feedback = UIImpactFeedbackGenerator(style: .medium)
         feedback.impactOccurred()
         if !reduceMotion {

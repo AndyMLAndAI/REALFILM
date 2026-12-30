@@ -71,11 +71,25 @@ struct SettingsView: View {
                         .foregroundStyle(RFTheme.ok)
                 }
                 HStack {
+                    Text("Camera permission")
+                    Spacer()
+                    Text(permissionLabel)
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(camera.permission == .authorized || camera.permission == .simulator ? RFTheme.ok : RFTheme.warn)
+                }
+                HStack {
                     Text("Virtual negatives (.rfneg)")
                     Spacer()
                     Text(ByteCountFormatter.string(fromByteCount: lab.estimatedNegativeStorageBytes(), countStyle: .file))
                         .font(.caption.monospaced())
                         .foregroundStyle(RFTheme.ink2)
+                }
+                Button {
+                    lab.clearThumbnailCache()
+                } label: {
+                    Text("Clear thumbnail cache (\(lab.thumbnailCache.count) cached)")
+                        .font(.subheadline)
+                        .foregroundStyle(RFTheme.accent)
                 }
             }
 
@@ -117,6 +131,15 @@ struct SettingsView: View {
         .background(RFTheme.bg)
         .navigationTitle("Settings")
         .navigationBarTitleDisplayMode(.large)
+    }
+
+    private var permissionLabel: String {
+        switch camera.permission {
+        case .authorized: return "Authorized"
+        case .denied: return "Denied"
+        case .notDetermined: return "Not determined"
+        case .simulator: return "Simulator"
+        }
     }
 
     private func capBadge(_ available: Bool, availableText: String) -> some View {
